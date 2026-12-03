@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createRequire } from 'node:module';
-import { mockReq, mockRes } from '../../setup/helpers.js';
+import { mockReq, mockRes } from '../../setup/helper.js';
 const require = createRequire(import.meta.url);
 const { validateChatInput, batasiFrekuensi } = require('../../../middlewares/ValidateChatInput');
 const gemini = require('../../../config/gemini');

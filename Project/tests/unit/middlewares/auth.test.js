@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
-import { mockReq, mockRes } from '../../setup/helpers.js';
+import { mockReq, mockRes } from '../../setup/helper.js';
 import { admin, umkmUser, umkmDisetujui, umkmMenunggu } from '../../fixtures/users.js';
 const require = createRequire(import.meta.url);
 const auth = require('../../../middlewares/auth');
