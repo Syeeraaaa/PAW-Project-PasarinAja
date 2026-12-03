@@ -4,6 +4,7 @@ const umkmModel = require('../models/umkmModel');
 const produkModel = require('../models/productModel');
 const userModel = require('../models/userModel');
 const { formatRupiah } = require('../utils/formatter');
+const { teksValid, teksOpsional, waValid } = require('../utils/validasi');
 
 const angkaValid = (v) =>
   v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
@@ -59,8 +60,10 @@ exports.renderKelolaProduk = async (req, res, next) => {
 exports.tambahProduk = async (req, res, next) => {
   try {
     const { nama, kategori, harga, stok, deskripsi } = req.body;
-    if (!nama || !kategori || !angkaValid(harga) || !angkaValid(stok)) {
-      return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
+    if (!teksValid(nama, 100) || !teksValid(kategori, 50) || !teksOpsional(deskripsi, 1000)
+    || !produkModel.getCategories().includes(kategori)
+    || !angkaValid(harga) || !angkaValid(stok)) {
+    return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
     }
     await produkModel.create({
       nama, kategori, harga, stok, deskripsi,
@@ -80,10 +83,11 @@ exports.ubahProduk = async (req, res, next) => {
   try {
     const produk = await ambilProdukMilik(req.params.id, req.umkm.id);
     if (!produk) return res.status(404).send('Produk tidak ditemukan');
-
     const { nama, kategori, harga, stok, deskripsi } = req.body;
-    if (!nama || !kategori || !angkaValid(harga) || !angkaValid(stok)) {
-      return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
+    if (!teksValid(nama, 100) || !teksValid(kategori, 50) || !teksOpsional(deskripsi, 1000)
+    || !produkModel.getCategories().includes(kategori)
+    || !angkaValid(harga) || !angkaValid(stok)) {
+    return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
     }
     await produkModel.update(req.params.id, {
       nama, kategori, harga, stok, deskripsi,
@@ -121,11 +125,11 @@ exports.renderFormPendaftaran = (req, res) => {
 
 exports.storePendaftaran = async (req, res, next) => {
   try {
-    if (req.umkm) return res.redirect('/umkm/pendaftaran'); // satu akun, satu UMKM
-
     const { nama_pemilik, nama_usaha, no_whatsapp, kategori, pesan } = req.body;
-    if (!nama_pemilik || !nama_usaha || !kategori) {
-      return res.status(400).send('Nama lengkap, nama usaha, dan kategori wajib diisi');
+    if (req.umkm) return res.redirect('/umkm/pendaftaran'); 
+    if (!teksValid(nama_pemilik, 100) || !teksValid(nama_usaha, 100) || !teksValid(kategori, 50)
+    || !teksOpsional(pesan, 500) || !waValid(no_whatsapp)) {
+      return res.status(400).send('Data pendaftaran tidak valid (periksa nama, kategori, dan nomor WhatsApp)');
     }
     const baru = await umkmModel.create({
       nama_pemilik, nama_usaha, no_whatsapp, kategori, pesan,
@@ -150,8 +154,8 @@ exports.ubahAkun = async (req, res, next) => {
     if (!req.umkm) return res.redirect('/umkm/pendaftaran');
 
     const { nama_pemilik, nama_usaha, no_whatsapp } = req.body;
-    if (!nama_pemilik || !nama_usaha) {
-      return res.status(400).send('Nama lengkap dan nama usaha wajib diisi');
+    if (!teksValid(nama_pemilik, 100) || !teksValid(nama_usaha, 100) || !waValid(no_whatsapp)) {
+      return res.status(400).send('Data tidak valid');
     }
     await umkmModel.update(req.umkm.id, {
       nama_pemilik, nama_usaha, no_whatsapp,
