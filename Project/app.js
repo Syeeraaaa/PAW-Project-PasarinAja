@@ -19,6 +19,7 @@ const app = express();
 const session = require('express-session');
 const { muatUser } = require('./middlewares/auth');
 const chatRoutes = require('./routes/chat.routes');
+const sanitizeBody = require('./middlewares/sanitizeBody');
 
 // View engine (EJS)
 app.set('view engine', 'ejs');
@@ -28,6 +29,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(logger);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(sanitizeBody);
 app.use(
   session({
     secret: process.env.SESSION_SECRET || 'rahasia-dev',
