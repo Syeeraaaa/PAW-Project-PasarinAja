@@ -2,6 +2,8 @@ const produkModel = require('../models/productModel');
 const config = require('../config/config');
 const { modeUntuk } = require('../config/gemini');
 const { formatRupiah } = require('../utils/formatter');
+const { teksValid } = require('../utils/validasi');
+const { bersihTeks } = require('../utils/sanitize');
 
 const angkaValid = (v) =>
   v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
@@ -16,7 +18,7 @@ const renderDashboard = (req, res) => {
 
 const renderKatalog = async (req, res, next) => {
   try {
-    const q = req.query.q || '';
+    const q = bersihTeks(req.query.q, { maks: 100 });
     const produk = await produkModel.searchPublic(q); 
     res.render('publik/katalog', { appName: config.appName, produk, q, formatRupiah });
   } catch (error) {
@@ -53,9 +55,8 @@ const getStatus = (req, res) => {
 // GET /api/produk
 const getApiProducts = async (req, res, next) => {
   try {
-    const produk = req.query.q
-      ? await produkModel.search(req.query.q)
-      : await produkModel.getAll();
+    const q = bersihTeks(req.query.q, { maks: 100 });
+    const produk = q ? await produkModel.search(q) : await produkModel.getAll();
     res.status(200).json(produk);
   } catch (error) {
     next(error);
@@ -77,7 +78,7 @@ const getApiProductById = async (req, res, next) => {
 const createApiProduct = async (req, res, next) => {
   try {
     const data = req.body || {};
-    if (!data.nama || !data.kategori || !angkaValid(data.harga)) {
+    if (!teksValid(data.nama, 100) || !teksValid(data.kategori, 50) || !angkaValid(data.harga) || (data.stok !== undefined && !angkaValid(data.stok))) {
       return res.status(400).json({ message: 'nama, kategori, dan harga wajib diisi dengan benar' });
     }
     if (data.stok !== undefined && !angkaValid(data.stok)) {
@@ -94,6 +95,9 @@ const createApiProduct = async (req, res, next) => {
 const updateApiProduct = async (req, res, next) => {
   try {
     const data = req.body || {};
+    if (req.body.nama !== undefined && !teksValid(req.body.nama, 100)) {
+  return res.status(400).json({ message: 'nama tidak valid' });
+  }
     if (data.harga !== undefined && !angkaValid(data.harga)) {
       return res.status(400).json({ message: 'harga harus berupa angka' });
     }
