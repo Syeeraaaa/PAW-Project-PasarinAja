@@ -14,3 +14,4 @@ const bersihTeks = (nilai, { maks = 2000, multiline = false } = {}) => {
 
 const escapeLike = (q) => q.replace(/[\\%_]/g, '\\$&');
 
+module.exports = { bersihTeks, escapeLike };
