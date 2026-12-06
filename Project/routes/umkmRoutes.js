@@ -3,6 +3,7 @@ const router = express.Router();
 const umkm = require('../controllers/umkmController');
 const { wajibRole, muatUmkm, wajibUmkmDisetujui } = require('../middlewares/auth');
 const { uploadFoto } = require('../middlewares/upload');
+const sanitizeBody = require('../middlewares/sanitizeBody');
 
 router.param('id', (req, res, next, id) => {
   if (!/^\d+$/.test(id)) return res.status(404).send('ID tidak valid');
@@ -17,11 +18,11 @@ const umkmDisetujui = [...hanyaUmkm, wajibUmkmDisetujui];
 router.get('/umkm/dashboard', hanyaUmkm, umkm.renderDashboard);
 
 router.get('/umkm/pendaftaran', hanyaUmkm, umkm.renderFormPendaftaran);
-router.post('/umkm/pendaftaran', hanyaUmkm, uploadFoto('foto'), umkm.storePendaftaran);
+router.post('/umkm/pendaftaran', hanyaUmkm, uploadFoto('foto'), sanitizeBody, umkm.storePendaftaran);
 
 router.get('/umkm/produk', umkmDisetujui, umkm.renderKelolaProduk);
-router.post('/umkm/produk', umkmDisetujui, uploadFoto('gambar'), umkm.tambahProduk);
-router.post('/umkm/produk/:id/edit', umkmDisetujui, uploadFoto('gambar'), umkm.ubahProduk);
+router.post('/umkm/produk', umkmDisetujui, uploadFoto('gambar'), sanitizeBody, umkm.tambahProduk);
+router.post('/umkm/produk/:id/edit', umkmDisetujui, uploadFoto('gambar'), sanitizeBody, umkm.ubahProduk);
 router.post('/umkm/produk/:id/hapus', umkmDisetujui, umkm.hapusProduk);
 
 router.get('/umkm/akun', hanyaUmkm, umkm.renderAkun);
