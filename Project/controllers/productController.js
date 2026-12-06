@@ -78,11 +78,9 @@ const getApiProductById = async (req, res, next) => {
 const createApiProduct = async (req, res, next) => {
   try {
     const data = req.body || {};
-    if (!teksValid(data.nama, 100) || !teksValid(data.kategori, 50) || !angkaValid(data.harga) || (data.stok !== undefined && !angkaValid(data.stok))) {
+    if (!teksValid(data.nama, 100) || !teksValid(data.kategori, 50) || !angkaValid(data.harga)
+        || (data.stok !== undefined && !angkaValid(data.stok))) {
       return res.status(400).json({ message: 'nama, kategori, dan harga wajib diisi dengan benar' });
-    }
-    if (data.stok !== undefined && !angkaValid(data.stok)) {
-      return res.status(400).json({ message: 'stok harus berupa angka' });
     }
     const produk = await produkModel.create(data);
     res.status(201).json(produk);
@@ -95,9 +93,9 @@ const createApiProduct = async (req, res, next) => {
 const updateApiProduct = async (req, res, next) => {
   try {
     const data = req.body || {};
-    if (req.body.nama !== undefined && !teksValid(req.body.nama, 100)) {
-  return res.status(400).json({ message: 'nama tidak valid' });
-  }
+    if (data.nama !== undefined && !teksValid(data.nama, 100)) {
+      return res.status(400).json({ message: 'nama tidak valid' });
+    }
     if (data.harga !== undefined && !angkaValid(data.harga)) {
       return res.status(400).json({ message: 'harga harus berupa angka' });
     }
