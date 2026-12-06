@@ -1,17 +1,5 @@
-const SCRIPT = /<(script|style)\b[\s\S]?<\/\1\s>/gi;
-const TAG = /<\/?[a-zA-Z!][^>]*>/g; 
-const KONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+const teksValid = (v, maks) => typeof v === 'string' && v.trim() !== '' && v.length <= maks;
+const teksOpsional = (v, maks) => v === undefined || v === '' || (typeof v === 'string' && v.length <= maks);
+const waValid = (v) => v === undefined || v === '' || /^\+?[0-9]{8,15}$/.test(v);
 
-const bersihTeks = (nilai, { maks = 2000, multiline = false } = {}) => {
-  if (typeof nilai !== 'string') return '';
-  let t = nilai.replace(KONTROL, '').replace(SCRIPT, ' ').replace(TAG, ' ');
-  t = multiline
-    ? t.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n')
-    : t.replace(/\s+/g, ' ');
-  return t.trim().slice(0, maks);
-};
-
-
-const escapeLike = (q) => q.replace(/[\\%_]/g, '\\$&');
-
-module.exports = { bersihTeks, escapeLike };
+module.exports = { teksValid, teksOpsional, waValid };
