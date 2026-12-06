@@ -20,7 +20,8 @@ fetch('/api/produk', {
 }).then(r => r.json().then(j => console.log(r.status, j)))
 ```
 
-![Validasi API produk](image.png)
+**screenshot**
+![Validasi API produk](ValidasiAPIproduk.png)
 
 
 ### 1b. Form registrasi dengan format data salah
@@ -33,7 +34,8 @@ fetch('/api/produk', {
 | Email | `abcdef` | Format email valid |
 | Password | `123` (3 karakter) | Minimal 8 karakter |
 
-![Validasi format registrasi](image-1.png)
+**screenshot**
+![Validasi format registrasi](Validasiformatregistrasi.png)
 
 **Hasil:** Setiap field ditolak dan pesan error ditampilkan di bawahnya: *"Username 3-30 karakter: huruf, angka, atau underscore"*, *"Format email tidak valid"*, dan *"Password minimal 8 karakter"*.
 
@@ -47,7 +49,8 @@ document.querySelectorAll('[required]').forEach(e => e.removeAttribute('required
 
 Setelah itu form dikirim dalam keadaan kosong.
 
-![Bypass atribut required](image-2.png)
+**screenshot**
+![Bypass atribut required](Bypassatributrequired.png)
 
 
 ### Analisis
@@ -72,8 +75,8 @@ fetch('/api/produk', {
   body: JSON.stringify({ nama: '   <b>Keripik</b>    Enak  ', kategori: 'Kerajinan', harga: 1000 })
 }).then(r => r.json().then(j => console.log(r.status, j)))
 ```
-
-![Sanitasi nama produk](<WhatsApp Image 2026-12-06 at 21.57.23.jpeg>)
+**screenshot**
+![Sanitasi nama produk](Sanitasinamaproduk.jpeg)
 
 **Perbandingan sebelum dan sesudah sanitasi:**
 
@@ -102,7 +105,8 @@ Pengujian dilakukan pada halaman demo `/demo-escape?p=...`. Halaman ini menampil
 
 URL: `http://localhost:3000/demo-escape?p=<b>tebal</b>`
 
-![Escape tag b](image-3.png)
+**screenshot**
+![Escape tag b](Escapetag_b.png)
 
 | Tag EJS | Output di browser |
 |---------|-------------------|
@@ -113,7 +117,8 @@ URL: `http://localhost:3000/demo-escape?p=<b>tebal</b>`
 
 URL: `http://localhost:3000/demo-escape?p=<img%20src=x%20onerror=alert(%27RAW%27)>`
 
-![Escape img onerror](image-4.png)
+**screenshot**
+![Escape img onerror](Escape_img_onerror.png)
 
 | Tag EJS | Output di browser |
 |---------|-------------------|
@@ -122,7 +127,8 @@ URL: `http://localhost:3000/demo-escape?p=<img%20src=x%20onerror=alert(%27RAW%27
 
 ### 3c. Bukti dari source HTML (`view-source:`)
 
-![View source](image-5.png)
+**screenshot**
+![View source](Viewsource.png)
 
 ```html
 <!-- <%= %> : karakter khusus diubah menjadi entity -->
@@ -148,7 +154,8 @@ Pengujian dilakukan pada fitur pencarian E-Katalog dengan payload klasik yang be
 
 URL: `http://localhost:3000/katalog?q=%27+OR+%271%27%3D%271`
 
-![SQL injection katalog] (image-6.png)
+**screenshot**
+![SQL injection katalog] (SQLinjectionkatalog.png)
 
 **Hasil:** Halaman menampilkan *"0 produk ditemukan untuk "' OR '1'='1""* dan *"Produk tidak ditemukan."* Tidak ada error database dan tidak ada data yang bocor.
 
@@ -168,13 +175,15 @@ Pengujian dilakukan pada fitur Chatbot AI, karena pesan pengguna dan balasan AI 
 
 ### 5a. Payload `<script>alert('XSS')</script>` (pengguna sudah login)
 
-![XSS chatbot script](image-7.png)
+**screenshot**
+![XSS chatbot script](XSSchatbot_script.png)
 
 **Hasil:** Pesan tampil di bubble chat sebagai **teks literal** `<script>alert('XSS')</script>`. Tidak ada alert yang muncul. AI membalas normal dengan sapaan dan tawaran bantuan seputar deskripsi produk dan promosi.
 
 ### 5b. Payload `<img src=x onerror=alert('XSS')>` (pengguna belum login)
 
-![XSS chatbot img onerror] (image-8.png)
+**screenshot**
+![XSS chatbot img onerror] (XSSchatbot_img_onerror.png)
 
 **Hasil:** Pengujian XSS dilakukan dengan memasukkan payload `<img src=x onerror=alert('XSS')>` pada kolom chatbot. Hasil pengujian menunjukkan bahwa payload ditampilkan sebagai teks biasa dan tidak menjalankan JavaScript. Hal ini karena pesan ditampilkan menggunakan textContent, sehingga tidak diproses sebagai elemen HTML.
 
