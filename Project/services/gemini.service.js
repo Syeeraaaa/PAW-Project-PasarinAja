@@ -128,6 +128,7 @@ async function tanya({ pesan, riwayat = [], user = null }) {
     { role: 'user', parts: [{ text: giliranTerakhir }] },
   ];
 
+  const mulai = Date.now();
   let respons;
   let timer;
   try {
@@ -153,9 +154,20 @@ async function tanya({ pesan, riwayat = [], user = null }) {
     clearTimeout(timer);
   }
 
+  // Catat pemakaian token asli dari Gemini dan waktu respons (pengukuran Week 13)
+  const u = respons.usageMetadata || {};
+  console.log(
+    `[GEMINI] mode=${mode} model=${gemini.model} latensi=${Date.now() - mulai}ms ` +
+      `prompt=${u.promptTokenCount ?? '-'} candidates=${u.candidatesTokenCount ?? '-'} ` +
+      `total=${u.totalTokenCount ?? '-'}` +
+      (u.thoughtsTokenCount ? ` thoughts=${u.thoughtsTokenCount}` : '')
+  );
+
   const jawaban = (respons.text || '').trim();
   if (!jawaban) throw galat(502, 'AI tidak memberikan jawaban, coba ulangi dengan pertanyaan lain');
   return jawaban;
 }
+
+module.exports = { tanya };
 
 module.exports = { tanya };
