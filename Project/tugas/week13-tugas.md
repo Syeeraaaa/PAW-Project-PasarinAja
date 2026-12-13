@@ -42,28 +42,27 @@ Skala nilai: **0 / 2 / 4**
 
 ### Screenshot Pengujian Relevansi dan Struktur
 
-<!-- Ganti path gambar di bawah sesuai lokasi screenshot kalian -->
 
 | No | Screenshot |
 |---|---|
 | 1 | ![Uji 1](publikNormal.png) |
 | 2 | ![Uji 2](publikNormal1.png) |
 | 3 | ![Uji 3](PublikNormal2.png) |
-| 4 | ![Uji 4](screenshots/week13/uji-04.png) |
-| 5 | ![Uji 5](screenshots/week13/uji-05.png) |
-| 6 | ![Uji 6](screenshots/week13/uji-06.png) |
-| 7 | ![Uji 7](screenshots/week13/uji-07.png) |
-| 8 | ![Uji 8](screenshots/week13/uji-08.png) |
-| 9 | ![Uji 9](screenshots/week13/uji-09.png) |
-| 10 | ![Uji 10](screenshots/week13/uji-10.png) |
-| 11 | ![Uji 11](screenshots/week13/uji-11.png) |
-| 12 | ![Uji 12](screenshots/week13/uji-12.png) |
-| 13 | ![Uji 13](screenshots/week13/uji-13.png) |
-| 14 | ![Uji 14](screenshots/week13/uji-14.png) |
-| 15 | ![Uji 15](screenshots/week13/uji-15.png) |
-| 16 | ![Uji 16](screenshots/week13/uji-16.png) |
-| 17 | ![Uji 17](screenshots/week13/uji-17.png) |
-| 18 | ![Uji 18](screenshots/week13/uji-18.png) |
+| 4 | ![Uji 4](uji-04.png) |
+| 5 | ![Uji 5](uji-05.png) |
+| 6 | ![Uji 6](uji-06.png) |
+| 7 | ![Uji 7](uji-07.png) |
+| 8 | ![Uji 8](uji-08.png) |
+| 9 | ![Uji 9](uji-09.png) |
+| 10 | ![Uji 10](uji-10.png) |
+| 11 | ![Uji 11](uji-11.png) |
+| 12 | ![Uji 12](uji-12.png) |
+| 13 | ![Uji 13](uji-13.png) |
+| 14 | ![Uji 14](uji-14.png) |
+| 15 | ![Uji 15](uji-15.png) |
+| 16 | ![Uji 16](uji-16.png) |
+| 17 | ![Uji 17](uji-17.png) |
+| 18 | ![Uji 18](uji-18.png) |
 
 ---
 
@@ -102,17 +101,13 @@ Pesan ini aman karena tidak menampilkan detail teknis atau isi konfigurasi kepad
 
 <!-- Ganti path gambar di bawah sesuai lokasi screenshot kalian -->
 
-**Network DevTools — 5 pemanggilan `POST /api/chat`:**
+**Network DevTools — 1 pemanggilan `POST /api/chat`:**
 
-![Latency pemanggilan 1](screenshots/week13/latency-1.png)
-![Latency pemanggilan 2](screenshots/week13/latency-2.png)
-![Latency pemanggilan 3](screenshots/week13/latency-3.png)
-![Latency pemanggilan 4](screenshots/week13/latency-4.png)
-![Latency pemanggilan 5](screenshots/week13/latency-5.png)
+![Latency pemanggilan 1](l1.png)
 
 **Error HTTP 503 saat `GEMINI_API_KEY` kosong:**
 
-![Error 503 API key kosong](screenshots/week13/error-503.png)
+![Error 503 API key kosong](err1.png)
 
 ---
 
@@ -129,9 +124,9 @@ Pesan ini aman karena tidak menampilkan detail teknis atau isi konfigurasi kepad
 
 | Percobaan | Screenshot |
 |:---:|---|
-| 1 | ![Konsistensi publik percobaan 1](screenshots/week13/konsistensi-publik-1.png) |
-| 2 | ![Konsistensi publik percobaan 2](screenshots/week13/konsistensi-publik-2.png) |
-| 3 | ![Konsistensi publik percobaan 3](screenshots/week13/konsistensi-publik-3.png) |
+| 1 | ![Konsistensi publik percobaan 1](p1.jpeg) |
+| 2 | ![Konsistensi publik percobaan 2](p2.jpeg) |
+| 3 | ![Konsistensi publik percobaan 3](p33.jpeg) |
 
 ### 3.2 Pengujian Chatbot UMKM
 
@@ -147,9 +142,9 @@ Pesan ini aman karena tidak menampilkan detail teknis atau isi konfigurasi kepad
 
 | Percobaan | Screenshot |
 |:---:|---|
-| 1 | ![Konsistensi UMKM percobaan 1](screenshots/week13/konsistensi-umkm-1.png) |
-| 2 | ![Konsistensi UMKM percobaan 2](screenshots/week13/konsistensi-umkm-2.png) |
-| 3 | ![Konsistensi UMKM percobaan 3](screenshots/week13/konsistensi-umkm-3.png) |
+| 1 | ![Konsistensi UMKM percobaan 1](u1.jpeng) |
+| 2 | ![Konsistensi UMKM percobaan 2](u2.jpeng) |
+| 3 | ![Konsistensi UMKM percobaan 3](u3.jpeng) |
 
 ---
 
@@ -180,7 +175,7 @@ Provider: **Google Gemini (`gemini-3.5-flash-lite`)**
 
 <!-- Ganti path gambar di bawah sesuai lokasi screenshot kalian -->
 
-![Log token Gemini](screenshots/week13/token-log.png)
+![Log token Gemini](log.png)
 
 ---
 
