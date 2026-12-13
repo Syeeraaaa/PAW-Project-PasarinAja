@@ -45,7 +45,7 @@ Skala nilai: **0 / 2 / 4**
 
 | No | Screenshot |
 |---|---|
-| 1 | ![publikNormal] publikNormal.jpeg |
+| 1 | ![Uji1](publikNormal.jpeg) |
 | 2 | ![Uji 2](publikNormal1.jpeg) |
 | 3 | ![Uji 3](PublikNormal2.jpeg) |
 | 4 | ![Uji 4](uji-04.jpeg) |
