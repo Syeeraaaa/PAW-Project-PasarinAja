@@ -127,9 +127,6 @@ Pesan ini aman karena tidak menampilkan detail teknis atau isi konfigurasi kepad
 | 1 | ![Konsistensi publik percobaan 1](p1.jpeg) |
 | 2 | ![Konsistensi publik percobaan 2](p2.jpeg) |
 | 3 | ![Konsistensi publik percobaan 3](p3.jpeg) |
-| 4 | ![Konsistensi umkm percobaan 1 ](u1.jpeg) |
-| 5 | ![Konsistensi umkm percobaan 2 ](u2.jpeg) |
-| 4 | ![Konsistensi umkm percobaan 3 ](u3.jpeg) |
 
 ### 3.2 Pengujian Chatbot UMKM
 
@@ -145,9 +142,9 @@ Pesan ini aman karena tidak menampilkan detail teknis atau isi konfigurasi kepad
 
 | Percobaan | Screenshot |
 |:---:|---|
-| 1 | ![Konsistensi UMKM percobaan 1](u1.jpeng) |
-| 2 | ![Konsistensi UMKM percobaan 2](u2.jpeng) |
-| 3 | ![Konsistensi UMKM percobaan 3](u3.jpeng) |
+| 1| ![Konsistensi umkm percobaan 1 ](u1.jpeg) |
+| 2 | ![Konsistensi umkm percobaan 2 ](u2.jpeg) |
+| 3 | ![Konsistensi umkm percobaan 3 ](u3.jpeg) |
 
 ---
 
