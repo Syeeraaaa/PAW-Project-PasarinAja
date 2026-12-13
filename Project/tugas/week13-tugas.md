@@ -175,7 +175,7 @@ Provider: **Google Gemini (`gemini-3.5-flash-lite`)**
 
 <!-- Ganti path gambar di bawah sesuai lokasi screenshot kalian -->
 
-![Log token Gemini](log.jpeg)
+![Log token Gemini](log.png)
 
 ---
 
