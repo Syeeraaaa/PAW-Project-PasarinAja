@@ -246,6 +246,58 @@ Deployment Diagram
 
 ### Koneksi
 
+
+---
+
+## S5. Use Case Diagram
+
+Diagram ini menggambarkan siapa saja yang memakai sistem PasarinAja dan fitur apa yang bisa mereka lakukan.
+
+Use Case Diagram PasarinAja
+
+<img width="1403" height="1600" alt="image" src="https://github.com/user-attachments/assets/0bcc9c19-b5c9-4279-9b59-62029a50090d" />
+
+### Aktor
+
+| Aktor | Keterangan |
+|---|---|
+| Pengunjung / Pembeli | Pengguna yang belum login. Bisa melihat dashboard, katalog, detail produk, dan bertanya ke chatbot. Juga bisa registrasi dan login. |
+| Pelaku UMKM | Pengguna terdaftar dengan role `umkm`. Mengelola produk, mengisi form pendaftaran UMKM, dan mengelola akunnya sendiri. |
+| Admin | Pengguna dengan role `admin`. Mengelola data UMKM, data produk, dan akun lewat dashboard admin. |
+| Gemini API | Sistem eksternal yang menjawab pertanyaan pada fitur chatbot. |
+
+### Daftar Use Case
+
+| Kode | Use Case | Keterangan |
+|---|---|---|
+| UC1 | Melihat dashboard publik | Halaman beranda untuk pengunjung. |
+| UC2 | Melihat katalog produk | Menampilkan daftar produk UMKM. |
+| UC3 | Melihat detail produk | Menampilkan informasi lengkap satu produk. |
+| UC4 | Bertanya ke chatbot | Pengguna mengirim pesan, dijawab oleh Gemini. |
+| UC5 | Registrasi akun UMKM | Membuat akun baru. Role selalu `umkm`, tidak bisa memilih `admin`. |
+| UC6 | Login | Masuk dengan username dan password, lalu diarahkan sesuai role. |
+| UC7 | Logout | Menghapus sesi dan kembali ke dashboard publik. |
+| UC8 | Melihat dashboard UMKM | Ringkasan untuk pelaku UMKM. |
+| UC9 | Mengisi form pendaftaran UMKM | Melengkapi data usaha setelah akun dibuat. |
+| UC10 | Mengelola produk | Menambah, mengubah, dan menghapus produk milik UMKM. |
+| UC11 | Mengunggah foto produk | Unggah foto JPG/PNG, maksimal 2 MB. |
+| UC12 | Mengelola akun saya | Melihat dan mengubah data akun sendiri. |
+| UC13 | Melihat dashboard admin | Ringkasan untuk admin. |
+| UC14 | Mengelola data UMKM | Admin melihat dan mengelola data UMKM. |
+| UC15 | Mengelola data produk | Admin melihat dan mengelola seluruh produk. |
+| UC16 | Mengelola akun | Admin mengelola akun pengguna. |
+| UC17 | Memvalidasi input chat dan rate limit | Memeriksa pesan chat dan membatasi frekuensi kirim. |
+| UC18 | Memeriksa role dan sesi | Memastikan pengguna sudah login dan role-nya sesuai. |
+| UC19 | Membersihkan input body | Membersihkan data form sebelum diproses. |
+
+### Hubungan Antar Use Case
+
+| Hubungan | Penjelasan |
+|---|---|
+| `include` | Use case selalu memanggil use case lain. Bertanya ke chatbot (UC4) selalu melewati validasi input (UC17). Mengelola produk (UC10), dashboard UMKM (UC8), dan dashboard admin (UC13) selalu melewati pemeriksaan role dan sesi (UC18). Registrasi (UC5) dan login (UC6) selalu melewati pembersihan input (UC19). |
+| `extend` | Fitur tambahan yang dipakai bila diperlukan. Mengunggah foto (UC11) hanya terjadi saat mengelola produk (UC10). |
+
+
 | Koneksi | Protokol |
 |---|---|
 | Browser ke server | HTTP (HTML dan JSON) |
