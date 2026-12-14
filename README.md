@@ -1,163 +1,38 @@
-## 1. Diagram Komponen: Struktur Folder `tests`
+# Dokumentasi UML PasarinAja
 
-Diagram ini menunjukkan hubungan antara folder `tests/` dan kode aplikasi yang diuji.
+Dokumen ini berisi diagram UML projek PasarinAja (Express, EJS, Sequelize + PostgreSQL, Gemini, dan Vitest). Diagram dibuat dengan PlantUML dan dikelompokkan menjadi dua: **Structure Diagram** (struktur sistem) dan **Behaviour Diagram** (perilaku sistem).
 
-Diagram Komponen Folder tests
+## Daftar Diagram
 
-<img width="771" height="1600" alt="image" src="https://github.com/user-attachments/assets/91f31c7e-489b-45c3-b0d0-f4b105dd31bd" />
-
-
-
-### Komponen
-
-| Komponen | Keterangan |
-|---|---|
-| `tests/unit` | Menguji fungsi satu per satu pada controller, middleware, service, dan utils. |
-| `tests/integration` | Menguji aplikasi lewat `app.js` (auth, product, user). |
-| `tests/fixtures` | Data palsu untuk tes (`users.js`, `product.js`). |
-| `tests/setup` | Konfigurasi dan helper tes (`test-setup.js`, `helpers.js`). |
-| `vitest.config.js` | Konfigurasi Vitest, memuat `test-setup.js` otomatis. |
-| Kode aplikasi | `app.js`, routes, controllers, middlewares, models, services, utils, config, dan views. |
-| PostgreSQL | Basis data aplikasi, diakses lewat Sequelize. |
-
-### Hubungan
-
-| Hubungan | Penjelasan |
-|---|---|
-| Panah lurus | Satu bagian mengimpor atau menguji bagian lain. |
-| Panah putus-putus | Tes integrasi me-mock model dengan `vi.spyOn`, sehingga tidak butuh database sungguhan. |
+| No | Diagram | Kelompok | Tujuan |
+|---|---|---|---|
+| 1.1 | Class Diagram | Structure | Modul, fungsi, dan entitas beserta hubungannya |
+| 1.2 | Object Diagram | Structure | Contoh data nyata dari class pada satu waktu |
+| 1.3 | Component Diagram | Structure | Komponen perangkat lunak dan ketergantungannya |
+| 1.4 | Deployment Diagram | Structure | Penempatan komponen pada perangkat dan jaringan |
+| 2.1 | Use Case Diagram | Behaviour | Aktor dan fitur yang bisa dipakai |
+| 2.2 | Activity Diagram | Behaviour | Alur kerja proses login |
+| 2.3 | Sequence Diagram | Behaviour | Urutan pesan antar objek pada skenario login |
+| 2.4 | State Machine Diagram | Behaviour | Perubahan status UMKM selama siklus hidupnya |
 
 ---
 
-## 2. Sequence Diagram: Tes `POST /login`
+# 1. Structure Diagram
 
-Diagram ini menjelaskan alur satu tes integrasi di `auth.test.js`, yaitu admin berhasil login.
+## 1.1 Class Diagram
 
-Sequence Diagram POST /login
-
-<img width="1600" height="1051" alt="image" src="https://github.com/user-attachments/assets/c80a7f7f-c285-40be-b206-d38f49617712" />
-
-
-### Peserta
-
-| Peserta | Keterangan |
-|---|---|
-| `auth.test.js` | File tes yang menyiapkan mock dan memeriksa hasil. |
-| `supertest` | Mengirim request HTTP ke aplikasi tanpa menjalankan server. |
-| `app.js` | Aplikasi Express yang menerima request. |
-| Middleware | `logger`, `sanitizeBody`, `session`, dan `muatUser`. |
-| `authRoutes` | Mencocokkan route `POST /login`. |
-| `authController` | Memproses login. |
-| `userModel` (mock) | Pencarian user dan pengecekan password, diganti mock. |
-| `req.session` | Menyimpan sesi pengguna yang login. |
-
-### Langkah Utama
-
-| Tahap | Penjelasan |
-|---|---|
-| 1. Persiapan | Tes memasang mock: `getByUsername` mengembalikan data admin dan `cekPassword` mengembalikan `true`. |
-| 2. Request | Supertest mengirim `POST /login` ke `app.js`, lalu melewati middleware dan `authRoutes`. |
-| 3. Proses | Controller merapikan username (trim dan huruf kecil), mencari user, lalu mengecek password. |
-| 4. Session | Bila cocok, `session.regenerate()` membuat ID sesi baru untuk mencegah session fixation, lalu `userId` disimpan. |
-| 5. Respons | Pengguna diarahkan (redirect) ke `/admin/dashboard` dengan cookie session. |
-| 6. Pemeriksaan | Tes memastikan status 302, lokasi redirect, adanya cookie, dan `getByUsername` dipanggil dengan `'admin'`. |
-
----
-
-## 3. Activity Diagram: Alur Menjalankan Tes
-
-Diagram ini menjelaskan apa yang terjadi saat perintah npm untuk tes dijalankan.
-
-Activity Diagram Menjalankan Tes
-
-<img width="677" height="1600" alt="image" src="https://github.com/user-attachments/assets/07daa235-5350-462a-97ed-0813a38c52d6" />
-
-
-### Perintah
-
-| Perintah | Fungsi |
-|---|---|
-| `npm test` | Menjalankan semua tes. |
-| `npm run test:unit` | Menjalankan tes unit saja. |
-| `npm run test:integration` | Menjalankan tes integrasi saja. |
-| `npm run coverage` | Menjalankan semua tes dan membuat laporan coverage di `coverage/`. |
-
-### Tahapan
-
-| Tahap | Penjelasan |
-|---|---|
-| Muat setup | `test-setup.js` mengatur `NODE_ENV=test`, `SESSION_SECRET`, dan kunci Gemini palsu. |
-| Jalankan tes | Vitest menjalankan file tes. Mock dibersihkan otomatis antar tes (`clearMocks` dan `restoreMocks`). |
-| Coverage | Hanya pada mode coverage, laporan v8 dibuat (teks di terminal dan HTML di `./coverage`). |
-| Hasil | Menampilkan pass atau fail. Bila ada yang gagal, periksa tes tersebut lalu ulangi. |
-
----
-
-## 4. Mindmap: Isi Folder
-
-Diagram ini meringkas isi setiap folder pada projek.
-
-Mindmap Isi Folder
-
-<img width="1600" height="928" alt="image" src="https://github.com/user-attachments/assets/f5337744-9026-4003-9951-a51bdc3ec127" />
-
-
-### Folder
-
-| Folder | Isi |
-|---|---|
-| `config` | Konfigurasi aplikasi, koneksi database, dan Gemini. |
-| `models` | Model Sequelize: user, umkm, product. |
-| `controllers` | Logika tiap fitur: auth, admin, umkm, product, chat. |
-| `routes` | Definisi URL dan penghubung ke controller. |
-| `services` | Komunikasi dengan layanan eksternal (`gemini.service.js`). |
-| `middlewares` | Autentikasi, sanitasi input, validasi chat, upload, logger, dan penanganan error. |
-| `utils` | Fungsi bantu: format, sanitasi, validasi, dan data awal (seed). |
-| `views` | Template EJS: auth, publik, umkm, admin, dan partials. |
-| `public` | Berkas statis, termasuk `uploads/` untuk foto. |
-| `tests` | `setup`, `fixtures`, `unit`, dan `integration`. |
-| `tugas` | Laporan tugas dan screenshot. |
-
----
-
-## 4b. Activity Diagram: Persiapan Sebelum Menjalankan Aplikasi
-
-Diagram ini menjelaskan langkah yang dilakukan sebelum dan saat menjalankan aplikasi dengan `npm start`.
-
-Activity Diagram Persiapan Aplikasi
-
-<img width="510" height="1600" alt="image" src="https://github.com/user-attachments/assets/9f0f3a5f-806d-4dc0-baaa-f8e3b7cf5510" />
-
-### Langkah
-
-| Langkah | Penjelasan |
-|---|---|
-| 1. Buat `.env` | Berisi `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `SESSION_SECRET`, dan `GEMINI_API_KEY`. File ini tidak di-commit. |
-| 2. Nyalakan PostgreSQL | Basis data harus aktif sebelum aplikasi berjalan. |
-| 3. Jalankan aplikasi | `npm start` atau `npm run dev`. |
-| 4. Buat database | `ensureDatabaseExists()` membuat database bila belum ada. |
-| 5. Cek koneksi | `sequelize.authenticate()`. Bila gagal, server tidak dijalankan dan `.env` perlu diperiksa. |
-| 6. Buat tabel | `sequelize.sync()` membuat tabel bila belum ada. |
-| 7. Server aktif | `app.listen(config.port)`. |
-
-**Catatan:** tes tidak butuh langkah ini, karena `app.js` hanya mengekspor `app` saat diimpor oleh tes.
-
----
-
-## S1. Class Diagram
-
-Diagram ini menggambarkan modul, fungsi, dan entitas data beserta hubungannya.
+Diagram ini menggambarkan cetak biru struktur sistem: entitas data, modul beserta fungsinya, dan hubungan antar-modul.
 
 Class Diagram
 
-<img width="510" height="1600" alt="image" src="https://github.com/user-attachments/assets/a4f8ceee-e1d2-4528-be14-8b62682b6cbe" />
+<img width="1891" height="936" alt="image" src="https://github.com/user-attachments/assets/f1cea744-cce8-4dc0-a6a6-b91b5a7a7419" />
 
 ### Kelompok
 
 | Kelompok | Isi |
 |---|---|
 | Entitas | `User`, `Umkm`, `Produk` (dari model Sequelize). |
-| Routes | `AuthRoutes`, `ChatRoutes`, `IndexRoutes`. |
+| Routes | `AuthRoutes`, `IndexRoutes`, `ChatRoutes`. |
 | Controller | `AuthController`, `ProductController`, `ChatController`. |
 | Model | `UserModel`: pencarian user, pembuatan akun, dan pengecekan password. |
 | Middleware | `AuthMiddleware`, `SanitizeBody`, `ValidateChatInput`, `ErrorHandler`. |
@@ -170,100 +45,123 @@ Class Diagram
 | Hubungan | Penjelasan |
 |---|---|
 | Routes ke Controller | Route memanggil handler pada controller. |
-| Controller ke Model/Service | Controller membaca atau menyimpan data lewat model, dan memanggil AI lewat service. |
+| Controller ke Model / Service | Controller membaca atau menyimpan data lewat model dan memanggil AI lewat service. |
 | Model ke Database | Query dijalankan lewat Sequelize. |
-| `User` ke `Umkm` | Satu akun terhubung ke satu UMKM (terisi setelah form pendaftaran). |
+| `User` ke `Umkm` | Satu akun terhubung ke satu UMKM (terisi setelah form pendaftaran dikirim). |
 | `Umkm` ke `Produk` | Satu UMKM memiliki banyak produk. |
 
-**Catatan:** kode berbentuk modul fungsi, bukan kelas, sehingga modul digambar dengan stereotip `<<module>>`, `<<util>>`, dan `<<config>>`.
+**Catatan:** kode berbentuk modul fungsi (`module.exports`), bukan kelas, sehingga modul digambar dengan stereotip `<<module>>`, `<<util>>`, `<<config>>`, dan `<<routes>>`.
 
 ---
 
-## S2. Component Diagram
+## 1.2 Object Diagram
 
-Diagram ini menggambarkan komponen utama sistem: browser, server, database, layanan AI, dan pengujian.
+Diagram ini menggambarkan contoh nyata (instansiasi) dari class diagram pada satu waktu tertentu, untuk menguji apakah relasi antar-class masuk akal.
+
+Object Diagram
+
+<img width="558" height="390" alt="image" src="https://github.com/user-attachments/assets/9ea21fa2-8357-4dce-8462-8a0bd0f62576" />
+
+### Objek
+
+| Objek | Class | Keterangan |
+|---|---|---|
+| `admin` | `User` | Akun dengan role `admin`. Tidak terhubung ke UMKM (`umkm_id` kosong). |
+| `budi` | `User` | Akun dengan role `umkm`. `umkm_id` mengarah ke UMKM miliknya. |
+| `tokoMaju` | `Umkm` | Data usaha milik akun `budi`. |
+| `keripik`, `bakpia` | `Produk` | Dua produk yang dijual oleh `tokoMaju`. |
+
+### Yang Dibuktikan
+
+| Relasi | Penjelasan |
+|---|---|
+| `User` ke `Umkm` | Akun UMKM terhubung ke satu UMKM lewat `umkm_id`, sedangkan akun admin tidak. |
+| `Umkm` ke `Produk` | Satu UMKM dapat memiliki lebih dari satu produk. |
+| Password | Disimpan dalam bentuk hash bcrypt, bukan teks asli. |
+
+---
+
+## 1.3 Component Diagram
+
+Diagram ini mengelompokkan bagian sistem menjadi komponen terpisah dan menunjukkan ketergantungan di antaranya.
 
 Component Diagram
 
-<img width="1600" height="464" alt="image" src="https://github.com/user-attachments/assets/7808f91f-25bd-47fa-b003-90ac98090f7a" />
+<img width="2632" height="530" alt="image" src="https://github.com/user-attachments/assets/d771afca-691d-495c-aa64-7cf9921f6f62" />
 
 ### Komponen
 
 | Komponen | Keterangan |
 |---|---|
-| Browser | Menampilkan halaman EJS dan mengirim form atau Fetch ke server. |
-| Pipeline middleware | `logger`, parser body, `sanitizeBody`, `express-session`, `muatUser`, dan file statis. |
-| `app.js` dan routes | Menerima request dan meneruskan ke controller yang sesuai. |
-| Controller | Logika tiap fitur. |
-| Model dan `config/database.js` | Akses data lewat Sequelize ke PostgreSQL. |
-| `gemini.service.js` | Berkomunikasi dengan Gemini API lewat HTTPS. |
+| Halaman EJS | Tampilan di browser: publik, UMKM, admin, dan auth. |
+| `app.js` | Titik masuk aplikasi Express. |
+| Middleware | `logger`, `sanitizeBody`, session, dan `muatUser`, dijalankan pada setiap request. |
+| `routes` | Menentukan URL dan meneruskannya ke controller. |
+| Middleware per route | `wajibRole`, `validateChatInput`, dan `upload`. |
+| `controllers` | Logika tiap fitur. |
+| `services` | Komunikasi dengan Gemini API. |
+| `models` | Akses data lewat Sequelize. |
+| `utils` | Fungsi bantu: format, sanitasi, dan validasi. |
 | `errorHandler` | Menangkap error dari seluruh aplikasi. |
+| `config` | Pengaturan aplikasi, database, dan Gemini. |
 | Pengujian | Vitest dan Supertest, dengan setup dan fixtures. |
 
----
+### Hubungan
 
-## S3. Package Diagram
-
-Diagram ini menggambarkan pembagian folder dan ketergantungan antar paket.
-
-Package Diagram
-
-<img width="963" height="1600" alt="image" src="https://github.com/user-attachments/assets/c8d3c4e2-1e24-4554-965f-a95298cd1762" />
-
-### Paket
-
-| Paket | Isi | Bergantung pada |
-|---|---|---|
-| `middlewares/` | Auth, sanitasi, validasi chat, upload, logger, error handler | `routes/`, `utils/`, `models/` |
-| `routes/` | Definisi URL | `controllers/` |
-| `controllers/` | Logika fitur | `services/`, `models/`, `utils/`, `views/` |
-| `services/` | Integrasi Gemini | `config/` |
-| `models/` | Model Sequelize | `config/` |
-| `utils/` | Fungsi bantu | Tidak ada |
-| `config/` | Pengaturan, database, Gemini | Tidak ada |
-| `tests/` | Tes unit dan integrasi | Controller, middleware, service, util, dan model (mock) |
-| `tugas/` | Laporan dan screenshot | Tidak ada |
+| Hubungan | Penjelasan |
+|---|---|
+| Panah lurus | Satu komponen memakai komponen lain. |
+| Panah putus-putus | Hubungan tidak langsung, misalnya render tampilan, panggilan HTTPS ke Gemini, atau model yang di-mock saat tes. |
+| Tes ke `app.js` | Tes mengirim request ke `app` tanpa menjalankan server (`listen`). |
 
 ---
 
-## S4. Deployment Diagram
+## 1.4 Deployment Diagram
 
-Diagram ini menunjukkan di mana tiap bagian sistem berjalan.
+Diagram ini menunjukkan di mana setiap bagian sistem berjalan pada perangkat keras dan jaringan.
 
 Deployment Diagram
 
-<img width="1600" height="421" alt="image" src="https://github.com/user-attachments/assets/70e4547f-e6a4-42d2-b079-5e0ca6eab296" />
+<img width="1110" height="518" alt="image" src="https://github.com/user-attachments/assets/2516b03c-9290-4920-8403-92078eb7c55a" />
 
 ### Node
 
 | Node | Keterangan |
 |---|---|
 | Perangkat klien | Browser di laptop atau ponsel yang membuka halaman publik, UMKM, atau admin. |
-| Server aplikasi | Node.js dengan Express di `config.port`. Menyimpan `.env` (rahasia lokal) dan `public/uploads` (foto). |
+| Server aplikasi | Node.js dengan Express di `config.port`. Menyimpan `.env` (rahasia lokal, tidak di-commit) dan `public/uploads` (foto). |
 | Server basis data | PostgreSQL (port bawaan 5432), diakses lewat Sequelize. |
 | Layanan AI eksternal | Gemini API lewat HTTPS, dipakai fitur chatbot. |
-| Lingkungan pengujian | Vitest dan Supertest. Model di-mock, jadi tidak butuh PostgreSQL. |
+| Lingkungan pengujian | Vitest dan Supertest. Model di-mock, sehingga tidak butuh PostgreSQL. |
 
 ### Koneksi
 
+| Koneksi | Protokol |
+|---|---|
+| Browser ke server | HTTP (HTML dan JSON) |
+| Server ke PostgreSQL | TCP lewat Sequelize |
+| Server ke Gemini | HTTPS |
+| Tes ke aplikasi | Mengimpor `app` tanpa `listen` |
 
 ---
 
-## S5. Use Case Diagram
+# 2. Behaviour Diagram
 
-Diagram ini menggambarkan siapa saja yang memakai sistem PasarinAja dan fitur apa yang bisa mereka lakukan.
+## 2.1 Use Case Diagram
 
-Use Case Diagram PasarinAja
+Diagram ini menentukan batas sistem, aktor yang memakainya, dan fungsi utama yang tersedia.
 
-<img width="1403" height="1600" alt="image" src="https://github.com/user-attachments/assets/0bcc9c19-b5c9-4279-9b59-62029a50090d" />
+Use Case Diagram
+
+<img width="1187" height="1457" alt="image" src="https://github.com/user-attachments/assets/397a0c54-cd8a-42a0-8f29-e8d753be218a" />
 
 ### Aktor
 
 | Aktor | Keterangan |
 |---|---|
 | Pengunjung / Pembeli | Pengguna yang belum login. Bisa melihat dashboard, katalog, detail produk, dan bertanya ke chatbot. Juga bisa registrasi dan login. |
-| Pelaku UMKM | Pengguna terdaftar dengan role `umkm`. Mengelola produk, mengisi form pendaftaran UMKM, dan mengelola akunnya sendiri. |
-| Admin | Pengguna dengan role `admin`. Mengelola data UMKM, data produk, dan akun lewat dashboard admin. |
+| Pelaku UMKM | Pengguna dengan role `umkm`. Mengelola produk, mengisi form pendaftaran UMKM, dan mengelola akunnya sendiri. |
+| Admin | Pengguna dengan role `admin`. Mengelola data UMKM, data produk, dan akun. |
 | Gemini API | Sistem eksternal yang menjawab pertanyaan pada fitur chatbot. |
 
 ### Daftar Use Case
@@ -294,13 +192,99 @@ Use Case Diagram PasarinAja
 
 | Hubungan | Penjelasan |
 |---|---|
-| `include` | Use case selalu memanggil use case lain. Bertanya ke chatbot (UC4) selalu melewati validasi input (UC17). Mengelola produk (UC10), dashboard UMKM (UC8), dan dashboard admin (UC13) selalu melewati pemeriksaan role dan sesi (UC18). Registrasi (UC5) dan login (UC6) selalu melewati pembersihan input (UC19). |
+| `include` | Use case selalu memanggil use case lain. Chatbot (UC4) selalu melewati validasi input (UC17). Mengelola produk (UC10), dashboard UMKM (UC8), dan dashboard admin (UC13) selalu melewati pemeriksaan role dan sesi (UC18). Registrasi (UC5) dan login (UC6) selalu melewati pembersihan input (UC19). |
 | `extend` | Fitur tambahan yang dipakai bila diperlukan. Mengunggah foto (UC11) hanya terjadi saat mengelola produk (UC10). |
 
+---
 
-| Koneksi | Protokol |
+## 2.2 Activity Diagram
+
+Diagram ini merinci alur kerja (workflow) dan logika proses bisnis dari use case **Login** (UC6).
+
+Activity Diagram
+
+<img width="1162" height="889" alt="image" src="https://github.com/user-attachments/assets/e63b18b0-a96c-4f5f-9f19-69e690a5959c" />
+
+### Swimlane
+
+| Lajur | Keterangan |
 |---|---|
-| Browser ke server | HTTP (HTML dan JSON) |
-| Server ke PostgreSQL | TCP lewat Sequelize |
-| Server ke Gemini | HTTPS |
-| Tes ke aplikasi | Mengimpor `app` tanpa `listen` |
+| Pengguna | Membuka halaman login, mengisi form, dan melihat hasilnya. |
+| Sistem | Memproses input, memeriksa kredensial, membuat sesi, dan mengarahkan pengguna. |
+
+### Langkah
+
+| Tahap | Penjelasan |
+|---|---|
+| 1. Buka halaman | Pengguna membuka `/login`, sistem menampilkan form. |
+| 2. Kirim form | Pengguna mengisi username dan password lalu mengirimnya. |
+| 3. Bersihkan input | `sanitizeBody` membersihkan input, lalu username diubah ke huruf kecil. |
+| 4. Cek kredensial | Sistem mencari user dan mengecek password dengan bcrypt. |
+| 5a. Berhasil | Sesi dibuat ulang (`regenerate`), `userId` disimpan, lalu pengguna diarahkan sesuai role: `/admin/dashboard` untuk admin, `/umkm/dashboard` untuk UMKM. |
+| 5b. Gagal | Sistem mengirim status 401 dengan pesan "Username atau password salah". Pesan sengaja sama untuk username salah maupun password salah, agar username tidak bisa ditebak. |
+
+---
+
+## 2.3 Sequence Diagram
+
+Diagram ini memetakan urutan pertukaran pesan antar-objek berdasarkan waktu untuk skenario **Login** (UC6).
+
+Sequence Diagram
+
+<img width="1415" height="817" alt="image" src="https://github.com/user-attachments/assets/ebf43cfe-b93e-4761-89fa-6249c5e91b62" />
+
+### Peserta
+
+| Peserta | Keterangan |
+|---|---|
+| Pengguna | Orang yang mengisi form login. |
+| Browser | Mengirim `POST /login`. |
+| `app.js` | Aplikasi Express yang menerima request. |
+| Middleware | `logger`, `sanitizeBody`, session, dan `muatUser`. |
+| `authRoutes` | Mencocokkan route `POST /login`. |
+| `authController` | Memproses login. |
+| `userModel` | Mencari user dan mengecek password. |
+| PostgreSQL | Menyimpan tabel `users`. |
+
+### Langkah Utama
+
+| Tahap | Penjelasan |
+|---|---|
+| 1. Request | Browser mengirim `POST /login`, melewati middleware, lalu masuk ke `authRoutes` dan `authController.login`. |
+| 2. Pencarian | Controller merapikan username, lalu `userModel.getByUsername` mengambil data dari database. |
+| 3. Pengecekan | `userModel.cekPassword` membandingkan password dengan hash. |
+| 4a. Cocok | Sesi dibuat ulang (mencegah session fixation), `userId` disimpan, lalu respons 302 (redirect) sesuai role. |
+| 4b. Tidak cocok | Respons 401 dengan pesan "Username atau password salah". |
+
+---
+
+## 2.4 State Machine Diagram
+
+Diagram ini menggambarkan perubahan status (state) sebuah UMKM akibat kejadian (event) tertentu selama siklus hidupnya.
+
+State Machine Diagram
+
+<img width="484" height="505" alt="image" src="https://github.com/user-attachments/assets/47d24943-523d-48d4-b5c8-c276d4566b8a" />
+
+### Status
+
+| Status | Keterangan |
+|---|---|
+| Akun dibuat | Akun sudah ada, tetapi `umkm_id` masih kosong karena form pendaftaran belum dikirim. |
+| Menunggu persetujuan | Form pendaftaran UMKM sudah dikirim dan menunggu keputusan admin. |
+| Disetujui | Admin menyetujui. Pelaku UMKM dapat memakai fitur kelola produk. |
+| Ditolak | Admin menolak pendaftaran. |
+
+### Transisi
+
+| Dari | Ke | Kejadian (event) |
+|---|---|---|
+| (awal) | Akun dibuat | Registrasi akun |
+| Akun dibuat | Menunggu persetujuan | Mengirim form pendaftaran UMKM |
+| Menunggu persetujuan | Disetujui | Admin menyetujui |
+| Menunggu persetujuan | Ditolak | Admin menolak |
+
+**Catatan:** middleware `wajibUmkmDisetujui` memastikan hanya UMKM berstatus **Disetujui** yang bisa mengakses fitur kelola produk.
+
+---
+
