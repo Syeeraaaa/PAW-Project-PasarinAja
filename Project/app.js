@@ -80,6 +80,7 @@ async function ensureDatabaseExists() {
 
 // Jalankan server setelah database terhubung
 async function startServer() {
+  require('./bots/telegramBot').mulaiBot();
   try {
     await ensureDatabaseExists();
     await sequelize.authenticate();
