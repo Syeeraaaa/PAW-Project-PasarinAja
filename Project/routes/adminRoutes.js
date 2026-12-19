@@ -1,7 +1,9 @@
+
 const express = require('express');
 const router = express.Router();
 const admin = require('../controllers/adminController');
 const { wajibRole } = require('../middlewares/auth');
+const telegramCtl = require('../controllers/telegramController');
 
 
 // ID di URL harus angka
@@ -11,6 +13,8 @@ router.param('id', (req, res, next, id) => {
 });
 
 router.use('/admin', wajibRole('admin'));
+router.post('/admin/telegram/hubungkan', telegramCtl.buatKode);
+router.post('/admin/telegram/putuskan', telegramCtl.putuskan);
 
 router.get('/admin/dashboard', admin.renderDashboard);
 
