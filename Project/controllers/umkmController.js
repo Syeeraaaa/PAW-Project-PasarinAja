@@ -1,10 +1,11 @@
-// controllers/umkmController.js
 const config = require('../config/config');
 const umkmModel = require('../models/umkmModel');
 const produkModel = require('../models/productModel');
 const userModel = require('../models/userModel');
 const { formatRupiah } = require('../utils/formatter');
 const { teksValid, teksOpsional, waValid } = require('../utils/validasi');
+const telegram = require('../services/telegram.service');
+const { infoTelegram } = require('./telegramController');
 
 const angkaValid = (v) =>
   v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
@@ -65,7 +66,7 @@ exports.tambahProduk = async (req, res, next) => {
     || !angkaValid(harga) || !angkaValid(stok)) {
     return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
     }
-    await produkModel.create({
+    const produk = await produkModel.create({
       nama, kategori, harga, stok, deskripsi,
       gambar: pathFoto(req.file),
       umkm: req.umkm.nama_usaha,
@@ -73,6 +74,7 @@ exports.tambahProduk = async (req, res, next) => {
       no_whatsapp: req.umkm.no_whatsapp,
       status: 'menunggu', // menunggu verifikasi admin
     });
+    telegram.notifikasiAdminProdukBaru(produk);
     res.redirect('/umkm/produk');
   } catch (error) {
     next(error);
@@ -89,12 +91,13 @@ exports.ubahProduk = async (req, res, next) => {
     || !angkaValid(harga) || !angkaValid(stok)) {
     return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
     }
-    await produkModel.update(req.params.id, {
+    const hasil = await produkModel.update(req.params.id, {
       nama, kategori, harga, stok, deskripsi,
       ...(req.file && { gambar: pathFoto(req.file) }),
       // produk yang ditolak lalu diperbaiki diajukan ulang ke admin
       status: produk.status === 'ditolak' ? 'menunggu' : produk.status,
     });
+    if (produk.status === 'ditolak') telegram.notifikasiAdminProdukBaru(hasil);
     res.redirect('/umkm/produk');
   } catch (error) {
     next(error);
@@ -126,7 +129,7 @@ exports.renderFormPendaftaran = (req, res) => {
 exports.storePendaftaran = async (req, res, next) => {
   try {
     const { nama_pemilik, nama_usaha, no_whatsapp, kategori, pesan } = req.body;
-    if (req.umkm) return res.redirect('/umkm/pendaftaran'); 
+    if (req.umkm) return res.redirect('/umkm/pendaftaran');
     if (!teksValid(nama_pemilik, 100) || !teksValid(nama_usaha, 100) || !teksValid(kategori, 50)
     || !teksOpsional(pesan, 500) || !waValid(no_whatsapp)) {
       return res.status(400).send('Data pendaftaran tidak valid (periksa nama, kategori, dan nomor WhatsApp)');
@@ -138,6 +141,7 @@ exports.storePendaftaran = async (req, res, next) => {
       status: 'menunggu',
     });
     await userModel.setUmkm(req.user.id, baru.id);
+    telegram.notifikasiAdminUmkmBaru(baru);
     res.redirect('/umkm/pendaftaran?berhasil=1');
   } catch (error) {
     next(error);
@@ -146,7 +150,11 @@ exports.storePendaftaran = async (req, res, next) => {
 
 // ---------- AKUN SAYA ----------
 exports.renderAkun = (req, res) => {
-  res.render('umkm/akunSaya', { appName: config.appName, umkm: req.umkm });
+  res.render('umkm/akunSaya', {
+    appName: config.appName,
+    umkm: req.umkm,
+    telegram: infoTelegram(req.user),
+  });
 };
 
 exports.ubahAkun = async (req, res, next) => {
@@ -157,12 +165,13 @@ exports.ubahAkun = async (req, res, next) => {
     if (!teksValid(nama_pemilik, 100) || !teksValid(nama_usaha, 100) || !waValid(no_whatsapp)) {
       return res.status(400).send('Data tidak valid');
     }
-    await umkmModel.update(req.umkm.id, {
+    const hasil = await umkmModel.update(req.umkm.id, {
       nama_pemilik, nama_usaha, no_whatsapp,
       // pendaftaran yang ditolak, setelah diperbaiki, diajukan ulang
       ...(req.umkm.status === 'ditolak' && { status: 'menunggu' }),
     });
     await produkModel.syncUmkm(req.umkm.id, { umkm: nama_usaha, no_whatsapp });
+    if (req.umkm.status === 'ditolak') telegram.notifikasiAdminUmkmBaru(hasil);
     res.redirect('/umkm/akun');
   } catch (error) {
     next(error);
