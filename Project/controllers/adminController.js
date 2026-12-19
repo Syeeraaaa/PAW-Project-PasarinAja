@@ -3,6 +3,8 @@ const config = require('../config/config');
 const umkmModel = require('../models/umkmModel');
 const produkModel = require('../models/productModel');
 const { formatRupiah } = require('../utils/formatter');
+const telegram = require('../services/telegram.service');
+const { infoTelegram } = require('./telegramController');
 
 const STATUS_UMKM = ['menunggu', 'disetujui', 'ditolak'];
 const STATUS_PRODUK = ['menunggu', 'ditampilkan', 'ditolak'];
@@ -88,6 +90,7 @@ const ubahStatusUmkm = (status) => async (req, res, next) => {
   try {
     const hasil = await umkmModel.update(req.params.id, { status });
     if (!hasil) return res.status(404).send('UMKM tidak ditemukan');
+    telegram.notifikasiStatusUmkm(hasil);
     kembali(req, res, '/admin/umkm');
   } catch (error) {
     next(error);
@@ -147,6 +150,7 @@ const ubahStatusProduk = (status) => async (req, res, next) => {
   try {
     const hasil = await produkModel.update(req.params.id, { status });
     if (!hasil) return res.status(404).send('Produk tidak ditemukan');
+    telegram.notifikasiStatusProduk(hasil);
     kembali(req, res, '/admin/produk');
   } catch (error) {
     next(error);
@@ -167,5 +171,9 @@ exports.hapusProduk = async (req, res, next) => {
 
 // ---------- AKUN ----------
 exports.renderAkunAdmin = (req, res) => {
-  res.render('admin/akun', { appName: config.appName, admin: req.user });
+  res.render('admin/akun', {
+    appName: config.appName,
+    admin: req.user,
+    telegram: infoTelegram(req.user),
+  });
 };
