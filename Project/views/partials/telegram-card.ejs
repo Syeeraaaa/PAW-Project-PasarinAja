@@ -1,0 +1,37 @@
+<div class="bg-white rounded-3xl border border-gray-200 p-8 max-w-3xl mt-6">
+    <h3 class="text-xl mb-1">Notifikasi Telegram</h3>
+    <p class="text-sm text-gray-500 mb-4">
+        <% if (telegram.peran === 'admin') { %>
+            Terima pemberitahuan UMKM dan produk baru, lalu setujui atau tolak langsung dari Telegram.
+        <% } else { %>
+            Terima kabar hasil verifikasi dan kelola stok produk langsung dari Telegram.
+        <% } %>
+    </p>
+
+    <% if (telegram.terhubung) { %>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full w-fit">Terhubung</span>
+            <form method="POST" action="<%= telegram.aksi %>/putuskan" onsubmit="return confirm('Putuskan koneksi Telegram?')">
+                <button class="border border-red-300 text-red-700 hover:bg-red-50 font-semibold px-5 py-2 rounded-xl text-sm">Putuskan</button>
+            </form>
+        </div>
+        <p class="text-xs text-gray-500 mt-3">Kirim <code>/start</code> ke bot untuk menampilkan menu.</p>
+
+    <% } else if (telegram.kode) { %>
+        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-5">
+            <p class="text-sm">Kode tautan kamu, berlaku sampai <b><%= telegram.kedaluwarsa %> WIB</b>:</p>
+            <p class="text-3xl font-bold tracking-widest my-2"><%= telegram.kode %></p>
+            <p class="text-sm">Kirim ke bot: <code>/start <%= telegram.kode %></code></p>
+            <% if (telegram.botUsername) { %>
+                <a href="https://t.me/<%= telegram.botUsername %>?start=<%= telegram.kode %>" target="_blank" rel="noopener"
+                   class="inline-block mt-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2 rounded-xl text-sm">Buka Telegram</a>
+            <% } %>
+        </div>
+        <p class="text-xs text-gray-500 mt-3">Setelah bot menjawab "berhasil terhubung", muat ulang halaman ini.</p>
+
+    <% } else { %>
+        <form method="POST" action="<%= telegram.aksi %>/hubungkan">
+            <button class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-xl text-sm">Hubungkan Telegram</button>
+        </form>
+    <% } %>
+</div>
