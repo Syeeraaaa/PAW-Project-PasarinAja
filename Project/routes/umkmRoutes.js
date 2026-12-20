@@ -1,7 +1,7 @@
-
 const express = require('express');
 const router = express.Router();
 const umkm = require('../controllers/umkmController');
+const telegramCtrl = require('../controllers/telegramController');
 const { wajibRole, muatUmkm, wajibUmkmDisetujui } = require('../middlewares/auth');
 const { uploadFoto } = require('../middlewares/upload');
 const sanitizeBody = require('../middlewares/sanitizeBody');
@@ -28,5 +28,9 @@ router.post('/umkm/produk/:id/hapus', umkmDisetujui, umkm.hapusProduk);
 
 router.get('/umkm/akun', hanyaUmkm, umkm.renderAkun);
 router.post('/umkm/akun', hanyaUmkm, umkm.ubahAkun);
+
+// Hubungkan / putuskan akun Telegram
+router.post('/umkm/telegram/hubungkan', hanyaUmkm, telegramCtrl.buatKode);
+router.post('/umkm/telegram/putuskan', hanyaUmkm, telegramCtrl.putuskan);
 
 module.exports = router;

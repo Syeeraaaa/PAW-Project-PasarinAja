@@ -1,5 +1,3 @@
-bots/handlers/verifikasiHandler.js
-
 const telegram = require('../../services/telegram.service');
 const umkmModel = require('../../models/umkmModel');
 const produkModel = require('../../models/productModel');

@@ -1,5 +1,3 @@
-bots/handlers/stokHandlers.js
-
 const telegram = require('../../services/telegram.service');
 const produkModel = require('../../models/productModel');
 const { ambilUser, aman, produkMilik } = require('./guard');
