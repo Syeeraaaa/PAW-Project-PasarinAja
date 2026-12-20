@@ -1,3 +1,6 @@
+models/productModel.js
+
+
 // models/productModel.js
 // Model: mengelola data produk UMKM Desa Paseban Kawis di database PostgreSQL.
 // Semua query database ada di sini, controller hanya memanggil fungsinya.
@@ -181,6 +184,24 @@ async function searchPublic(keyword) {
 async function removeByUmkm(umkmId) {
   await Product.destroy({ where: { umkm_id: umkmId } });
 }
+// Kurangi stok. Hanya berhasil bila produk milik umkmId dan stok cukup. Mengembalikan produk, atau null
+async function kurangiStok(id, umkmId, jumlah) {
+  const n = Number(jumlah);
+  if (!umkmId || !Number.isInteger(n) || n <= 0) return null;
+  const [diubah] = await Product.update(
+    { stok: sequelize.literal(`stok - ${n}`) }, // n sudah dipastikan integer
+    { where: { id, umkm_id: umkmId, stok: { [Op.gte]: n } } }
+  );
+  return diubah ? getById(id) : null;
+}
+
+// Set stok ke angka tertentu, hanya untuk produk milik umkmId
+async function setStok(id, umkmId, stok) {
+  const n = Number(stok);
+  if (!umkmId || !Number.isInteger(n) || n < 0) return null;
+  const [diubah] = await Product.update({ stok: n }, { where: { id, umkm_id: umkmId } });
+  return diubah ? getById(id) : null;
+}
 
 module.exports = {
   Product, // dipakai seeder
@@ -196,4 +217,6 @@ module.exports = {
   getByUmkm,
   searchPublic,
   removeByUmkm,
+  kurangiStok,
+  setStok,
 };
