@@ -1,5 +1,3 @@
-models/userModel.js
-
 const crypto = require('crypto');
 const { DataTypes, Op } = require('sequelize');
 const bcrypt = require('bcryptjs');

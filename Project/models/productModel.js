@@ -1,10 +1,3 @@
-models/productModel.js
-
-
-// models/productModel.js
-// Model: mengelola data produk UMKM Desa Paseban Kawis di database PostgreSQL.
-// Semua query database ada di sini, controller hanya memanggil fungsinya.
-
 const { DataTypes, Op, fn, col, where } = require('sequelize');
 const sequelize = require('../config/database');
 
