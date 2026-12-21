@@ -1,0 +1,39 @@
+@startuml sequence-diagram
+title 2.3 Sequence Diagram - Login (UC6)
+autonumber
+
+actor "Pengguna" as P
+participant "Browser" as B
+participant "app.js" as A
+participant "Middleware" as M
+participant "authRoutes" as R
+participant "authController" as C
+participant "userModel" as UM
+database "PostgreSQL" as DB
+
+P -> B : Isi username & password, klik Login
+B -> A : POST /login
+A -> M : logger, sanitizeBody, session, muatUser
+M -> R : next()
+R -> C : login(req, res)
+C -> C : trim().toLowerCase() username
+C -> UM : getByUsername(username)
+UM -> DB : SELECT * FROM users WHERE username = ?
+DB --> UM : baris user / kosong
+UM --> C : user atau null
+
+opt user ditemukan
+  C -> UM : cekPassword(user, password)
+  UM --> C : true / false (bcrypt.compare)
+end
+
+alt password cocok
+  C -> C : req.session.regenerate()
+  C -> C : req.session.userId = user.id, save()
+  C --> B : 302 Redirect /admin/dashboard atau /umkm/dashboard
+  B --> P : Tampilkan dashboard sesuai role
+else user tidak ada / password salah
+  C --> B : 401 render auth/login + pesan error
+  B --> P : "Username atau password salah"
+end
+@enduml

@@ -1,0 +1,39 @@
+@startuml deployment-diagram
+title 1.4 Deployment Diagram - PasarinAja
+left to right direction
+
+node "Perangkat Klien\n(laptop / ponsel)" as Client <<device>> {
+  node "Web Browser" as Browser <<execution env>>
+}
+
+node "Server Aplikasi" as AppServer <<device>> {
+  node "Node.js" as NodeEnv <<execution env>> {
+    artifact "PasarinAja\n(Express + EJS)\nport: config.port" as Express
+    artifact "telegramBot\n(long polling)" as BotProc
+  }
+  artifact ".env\n(tidak di-commit)" as Env
+  artifact "public/uploads\n(foto)" as Uploads
+}
+
+node "Server Basis Data" as DBServer <<device>> {
+  database "PostgreSQL :5432\ntabel users, umkm, produk" as Postgres
+}
+
+cloud "Layanan Eksternal" as Eksternal <<external>> {
+  node "Gemini API" as GeminiAPI
+  node "Telegram Bot API" as TelegramAPI
+}
+
+node "Lingkungan Pengujian" as TestEnv <<device>> {
+  artifact "Vitest + Supertest\n(model di-mock)" as Vitest
+}
+
+Browser --> Express : HTTP (HTML / JSON)
+Express --> Postgres : TCP / Sequelize
+BotProc --> Postgres : TCP / Sequelize
+Express --> GeminiAPI : HTTPS
+BotProc --> TelegramAPI : HTTPS (long polling)
+Express -- Env
+Express -- Uploads
+Vitest ..> Express : import app tanpa listen
+@enduml

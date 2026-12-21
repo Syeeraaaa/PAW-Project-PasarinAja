@@ -1,0 +1,32 @@
+@startuml activity-diagram
+title 2.2 Activity Diagram - Login (UC6)
+
+|Pengguna|
+start
+:Membuka halaman /login;
+|Sistem|
+if (Sudah login?) then (ya)
+else (tidak)
+  :Menampilkan form login;
+  repeat
+    |Pengguna|
+    :Mengisi username dan password;
+    :Menekan tombol Login;
+    |Sistem|
+    :sanitizeBody membersihkan input;
+    :Mengubah username ke huruf kecil;
+    :Mencari user berdasarkan username;
+    :Mengecek password dengan bcrypt;
+  backward :Mengirim status 401 dan pesan\n"Username atau password salah";
+  repeat while (User ditemukan dan password cocok?) is (tidak) not (ya)
+  :Membuat ulang sesi (regenerate)\ndan menyimpan userId;
+endif
+if (Role?) then (admin)
+  :Redirect ke /admin/dashboard;
+else (umkm)
+  :Redirect ke /umkm/dashboard;
+endif
+|Pengguna|
+:Melihat dashboard sesuai role;
+stop
+@enduml

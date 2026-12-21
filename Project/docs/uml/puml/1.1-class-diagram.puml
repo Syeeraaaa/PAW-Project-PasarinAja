@@ -1,0 +1,231 @@
+@startuml class-diagram
+title 1.1 Class Diagram - PasarinAja
+skinparam classAttributeIconSize 0
+left to right direction
+
+package "Entitas" {
+  class User <<entity>> {
+    +id : int
+    +username : string
+    +email : string
+    +password : string
+    +role : enum(admin, umkm)
+    +umkm_id : int
+    +telegram_chat_id : string
+    +kode_tautan : string
+    +kode_kedaluwarsa : date
+  }
+  class Umkm <<entity>> {
+    +id : int
+    +nama_pemilik : string
+    +nama_usaha : string
+    +kategori : string
+    +email : string
+    +no_whatsapp : string
+    +foto : string
+    +pesan : text
+    +status : enum(menunggu, disetujui, ditolak)
+  }
+  class Produk <<entity>> {
+    +id : int
+    +nama : string
+    +kategori : string
+    +harga : int
+    +stok : int
+    +deskripsi : text
+    +gambar : string
+    +umkm : string
+    +umkm_id : int
+    +no_whatsapp : string
+    +status : enum(menunggu, ditampilkan, ditolak)
+  }
+}
+
+package "Routes" {
+  class AuthRoutes <<routes>>
+  class IndexRoutes <<routes>>
+  class UmkmRoutes <<routes>>
+  class AdminRoutes <<routes>>
+  class ChatRoutes <<routes>>
+}
+
+package "Controllers" {
+  class AuthController <<module>> {
+    +renderLogin()
+    +renderRegister()
+    +login()
+    +register()
+    +logout()
+  }
+  class ProductController <<module>> {
+    +renderDashboard()
+    +renderKatalog()
+    +renderDetail()
+    +renderChatbot()
+    +getApiProducts()
+    +createApiProduct()
+    +updateApiProduct()
+    +deleteApiProduct()
+  }
+  class UmkmController <<module>> {
+    +renderDashboard()
+    +storePendaftaran()
+    +tambahProduk()
+    +ubahProduk()
+    +hapusProduk()
+    +ubahAkun()
+  }
+  class AdminController <<module>> {
+    +renderDashboard()
+    +verifikasiUmkm()
+    +tolakUmkm()
+    +verifikasiProduk()
+    +tolakProduk()
+    +hapusUmkm()
+  }
+  class ChatController <<module>> {
+    +kirimPesan()
+  }
+  class TelegramController <<module>> {
+    +infoTelegram(user)
+    +buatKode()
+    +putuskan()
+  }
+}
+
+package "Models" {
+  class UserModel <<module>> {
+    +getById(id)
+    +getByUsername(username)
+    +create(data)
+    +cekPassword(user, password)
+    +setUmkm(id, umkmId)
+    +buatKodeTautan(id)
+    +hubungkanTelegram(kode, chatId)
+    +getByTelegramId(chatId)
+    +getAdminTelegramIds()
+    +getTelegramIdByUmkm(umkmId)
+    +putuskanTelegram(id)
+  }
+  class UmkmModel <<module>> {
+    +list(filter)
+    +getById(id)
+    +count(status)
+    +create(data)
+    +update(id, data)
+    +remove(id)
+  }
+  class ProductModel <<module>> {
+    +getAll()
+    +getById(id)
+    +search(keyword)
+    +searchPublic(keyword)
+    +getByUmkm(umkmId)
+    +create(data)
+    +update(id, data)
+    +remove(id)
+    +kurangiStok(id, umkmId, jumlah)
+    +setStok(id, umkmId, stok)
+  }
+}
+
+package "Middlewares" {
+  class AuthMiddleware <<middleware>> {
+    +muatUser()
+    +wajibRole(role)
+    +muatUmkm()
+    +wajibUmkmDisetujui()
+  }
+  class ValidateChatInput <<middleware>> {
+    +validateChatInput()
+    +batasiFrekuensi()
+  }
+  class Upload <<middleware>> {
+    +uploadFoto(field)
+  }
+}
+
+package "Services" {
+  class GeminiService <<service>> {
+    +tanya(pesan, riwayat, user)
+  }
+  class TelegramService <<service>> {
+    +mulai(opsi)
+    +kirimPesan(chatId, teks, opsi)
+    +kirimNotifikasi(daftarChatId, teks)
+    +notifikasiAdminUmkmBaru(umkm)
+    +notifikasiAdminProdukBaru(produk)
+    +notifikasiStatusUmkm(umkm)
+    +notifikasiStatusProduk(produk)
+  }
+}
+
+package "Bot" {
+  class TelegramBot <<bot>> {
+    +mulaiBot()
+  }
+  class BotHandlers <<bot>> {
+    startHandler
+    menuHandler
+    produkHandler
+    stokHandler
+    verifikasiHandler
+    +daftar(bot)
+  }
+  class Guard <<bot>> {
+    +ambilUser(chatId, roleBoleh)
+    +produkMilik(user, id)
+    +aman(fn)
+  }
+}
+
+class Database <<config>> {
+  +sequelize : Sequelize
+}
+
+User "1" --> "0..1" Umkm : umkm_id
+Umkm "1" --> "0..*" Produk : umkm_id
+
+AuthRoutes ..> AuthController
+IndexRoutes ..> ProductController
+UmkmRoutes ..> UmkmController
+UmkmRoutes ..> AuthMiddleware
+UmkmRoutes ..> Upload
+UmkmRoutes ..> TelegramController
+AdminRoutes ..> AdminController
+AdminRoutes ..> AuthMiddleware
+AdminRoutes ..> TelegramController
+ChatRoutes ..> ValidateChatInput
+ChatRoutes ..> ChatController
+
+AuthController ..> UserModel
+ProductController ..> ProductModel
+UmkmController ..> UmkmModel
+UmkmController ..> ProductModel
+UmkmController ..> UserModel
+UmkmController ..> TelegramService
+AdminController ..> UmkmModel
+AdminController ..> ProductModel
+AdminController ..> TelegramService
+ChatController ..> GeminiService
+TelegramController ..> UserModel
+
+GeminiService ..> ProductModel
+GeminiService ..> UmkmModel
+TelegramService ..> UserModel
+
+TelegramBot ..> BotHandlers
+TelegramBot ..> TelegramService
+BotHandlers ..> Guard
+BotHandlers ..> TelegramService
+BotHandlers ..> UmkmModel
+BotHandlers ..> ProductModel
+Guard ..> UserModel
+
+UserModel ..> User
+UmkmModel ..> Umkm
+ProductModel ..> Produk
+User ..> Database
+Umkm ..> Database
+Produk ..> Database
+@enduml

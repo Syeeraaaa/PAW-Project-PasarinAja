@@ -1,0 +1,54 @@
+@startuml object-diagram
+title 1.2 Object Diagram - PasarinAja
+left to right direction
+
+object "admin : User" as admin {
+  id = 1
+  username = "admin"
+  email = "admin@pasarinaja.id"
+  password = "hash bcrypt"
+  role = "admin"
+  umkm_id = null
+}
+
+object "budi : User" as budi {
+  id = 2
+  username = "budi"
+  email = "budi@gmail.com"
+  password = "hash bcrypt"
+  role = "umkm"
+  umkm_id = 1
+  telegram_chat_id = "123456789"
+}
+
+object "tokoMaju : Umkm" as tokoMaju {
+  id = 1
+  nama_pemilik = "Budi Santoso"
+  nama_usaha = "Toko Maju"
+  kategori = "Makanan & Minuman"
+  no_whatsapp = "6281234567890"
+  status = "disetujui"
+}
+
+object "keripik : Produk" as keripik {
+  id = 1
+  nama = "Keripik Singkong"
+  harga = 15000
+  stok = 20
+  umkm_id = 1
+  status = "ditampilkan"
+}
+
+object "bakpia : Produk" as bakpia {
+  id = 2
+  nama = "Bakpia Kacang Hijau"
+  harga = 25000
+  stok = 10
+  umkm_id = 1
+  status = "menunggu"
+}
+
+budi --> tokoMaju : umkm_id
+tokoMaju --> keripik : umkm_id
+tokoMaju --> bakpia : umkm_id
+@enduml

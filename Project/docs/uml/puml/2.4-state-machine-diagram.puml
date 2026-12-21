@@ -1,0 +1,26 @@
+@startuml state-machine-diagram
+title 2.4 State Machine Diagram - Status UMKM
+
+state "Akun dibuat" as AkunDibuat
+AkunDibuat : umkm_id masih kosong
+
+state "Menunggu persetujuan" as Menunggu
+Menunggu : status = "menunggu"
+
+state "Disetujui" as Disetujui
+Disetujui : status = "disetujui"
+Disetujui : fitur Kelola Produk terbuka
+
+state "Ditolak" as Ditolak
+Ditolak : status = "ditolak"
+
+[*] --> AkunDibuat : Registrasi akun
+[*] --> Disetujui : Admin menambah UMKM langsung
+AkunDibuat --> Menunggu : Kirim form pendaftaran UMKM
+Menunggu --> Disetujui : Admin menyetujui (web / Telegram)
+Menunggu --> Ditolak : Admin menolak (web / Telegram)
+Ditolak --> Menunggu : Pelaku UMKM mengedit profil\n(ajukan ulang)
+Disetujui --> [*] : Admin menghapus UMKM
+Ditolak --> [*] : Admin menghapus UMKM
+Menunggu --> [*] : Admin menghapus UMKM
+@enduml

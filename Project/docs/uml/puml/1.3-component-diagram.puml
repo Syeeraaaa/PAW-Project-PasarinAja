@@ -1,0 +1,52 @@
+@startuml component-diagram
+title 1.3 Component Diagram - PasarinAja
+left to right direction
+
+package "Browser" {
+  [Halaman EJS\n(publik, auth, umkm, admin)] as Views
+}
+
+package "Aplikasi PasarinAja (Node.js)" {
+  [app.js] as App
+  [Middleware global\nlogger, sanitizeBody,\nsession, muatUser] as GlobalMW
+  [routes] as Routes
+  [Middleware per route\nwajibRole, muatUmkm,\nupload, validateChatInput] as RouteMW
+  [controllers] as Controllers
+  [services\ngemini, telegram] as Services
+  [models] as Models
+  [utils\nformatter, sanitize, validasi] as Utils
+  [config\nconfig, database, gemini] as Config
+  [errorHandler] as ErrorHandler
+  [bots/telegramBot\n+ handlers & guard] as Bot
+}
+
+package "Pengujian" {
+  [Vitest + Supertest\nsetup & fixtures] as Tests
+}
+
+database "PostgreSQL" as DB
+cloud "Gemini API" as Gemini
+cloud "Telegram Bot API" as Telegram
+
+Views --> App : HTTP request
+App --> GlobalMW
+GlobalMW --> Routes
+Routes --> RouteMW
+RouteMW --> Controllers
+Controllers --> Models
+Controllers --> Services
+Controllers --> Utils
+Controllers ..> Views : render
+App --> ErrorHandler
+App --> Bot
+Bot --> Services
+Bot --> Models
+Services --> Models
+Models --> Config
+Services --> Config
+Models --> DB : Sequelize
+Services ..> Gemini : HTTPS
+Services ..> Telegram : HTTPS
+Tests --> App : import app (tanpa listen)
+Tests ..> Models : mock
+@enduml
