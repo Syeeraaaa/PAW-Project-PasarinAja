@@ -45,24 +45,24 @@ Skala nilai: **0 / 2 / 4**
 
 | No | Screenshot |
 |---|---|
-| 1 | ![Uji1](publikNormal.jpeg) |
-| 2 | ![Uji 2](publikNormal1.jpeg) |
-| 3 | ![Uji 3](PublikNormal2.jpeg) |
-| 4 | ![Uji 4](uji-04.jpeg) |
-| 5 | ![Uji 5](uji-05.jpeg) |
-| 6 | ![Uji 6](uji-06.jpeg) |
-| 7 | ![Uji 7](uji-07.jpeg) |
-| 8 | ![Uji 8](uji-08.jpeg) |
-| 9 | ![Uji 9](uji-09.jpeg) |
-| 10 | ![Uji 10](uji-10.jpeg) |
-| 11 | ![Uji 11](uji-11.jpeg) |
-| 12 | ![Uji 12](uji-12.jpeg) |
-| 13 | ![Uji 13](uji-13.jpeg) |
-| 14 | ![Uji 14](uji-14.jpeg) |
-| 15 | ![Uji 15](uji-15.jpeg) |
-| 16 | ![Uji 16](uji-16.jpeg) |
-| 17 | ![Uji 17](uji-17.jpeg) |
-| 18 | ![Uji 18](uji-18.jpeg) |
+| 1 | ![Uji1](./Screenshoot/publikNormal.jpeg) |
+| 2 | ![Uji 2](./Screenshoot/publikNormal1.jpeg) |
+| 3 | ![Uji 3](./Screenshoot/PublikNormal2.jpeg) |
+| 4 | ![Uji 4](./Screenshoot/uji-04.jpeg) |
+| 5 | ![Uji 5](./Screenshoot/uji-05.jpeg) |
+| 6 | ![Uji 6](./Screenshoot/uji-06.jpeg) |
+| 7 | ![Uji 7](./Screenshoot/uji-07.jpeg) |
+| 8 | ![Uji 8](./Screenshoot/uji-08.jpeg) |
+| 9 | ![Uji 9](./Screenshoot/uji-09.jpeg) |
+| 10 | ![Uji 10](./Screenshoot/uji-10.jpeg) |
+| 11 | ![Uji 11](./Screenshoot/uji-11.jpeg) |
+| 12 | ![Uji 12](./Screenshoot/uji-12.jpeg) |
+| 13 | ![Uji 13](./Screenshoot/uji-13.jpeg) |
+| 14 | ![Uji 14](./Screenshoot/uji-14.jpeg) |
+| 15 | ![Uji 15](./Screenshoot/uji-15.jpeg) |
+| 16 | ![Uji 16](./Screenshoot/uji-16.jpeg) |
+| 17 | ![Uji 17](./Screenshoot/uji-17.jpeg) |
+| 18 | ![Uji 18](./Screenshoot/uji-18.jpeg) |
 
 ---
 
@@ -103,11 +103,11 @@ Pesan ini aman karena tidak menampilkan detail teknis atau isi konfigurasi kepad
 
 **Network DevTools — 1 pemanggilan `POST /api/chat`:**
 
-![Latency pemanggilan 1](l1.jpeg)
+![Latency pemanggilan 1](./Screenshoot/l1.jpeg)
 
 **Error HTTP 503 saat `GEMINI_API_KEY` kosong:**
 
-![Error 503 API key kosong](err1.jpeg)
+![Error 503 API key kosong](./Screenshoot/err1.jpeg)
 
 ---
 
@@ -124,9 +124,9 @@ Pesan ini aman karena tidak menampilkan detail teknis atau isi konfigurasi kepad
 
 | Percobaan | Screenshot |
 |:---:|---|
-| 1 | ![Konsistensi publik percobaan 1](p1.jpeg) |
-| 2 | ![Konsistensi publik percobaan 2](p2.jpeg) |
-| 3 | ![Konsistensi publik percobaan 3](p3.jpeg) |
+| 1 | ![Konsistensi publik percobaan 1](./Screenshoot/p1.jpeg) |
+| 2 | ![Konsistensi publik percobaan 2](./Screenshoot/p2.jpeg) |
+| 3 | ![Konsistensi publik percobaan 3](./Screenshoot/p3.jpeg) |
 
 ### 3.2 Pengujian Chatbot UMKM
 
@@ -142,9 +142,9 @@ Pesan ini aman karena tidak menampilkan detail teknis atau isi konfigurasi kepad
 
 | Percobaan | Screenshot |
 |:---:|---|
-| 1| ![Konsistensi umkm percobaan 1 ](u1.jpeg) |
-| 2 | ![Konsistensi umkm percobaan 2 ](u2.jpeg) |
-| 3 | ![Konsistensi umkm percobaan 3 ](u3.jpeg) |
+| 1| ![Konsistensi umkm percobaan 1 ](./Screenshoot/u1.jpeg) |
+| 2 | ![Konsistensi umkm percobaan 2 ](./Screenshoot/u2.jpeg) |
+| 3 | ![Konsistensi umkm percobaan 3 ](./Screenshoot/u3.jpeg) |
 
 ---
 
@@ -175,7 +175,7 @@ Provider: **Google Gemini (`gemini-3.5-flash-lite`)**
 
 <!-- Ganti path gambar di bawah sesuai lokasi screenshot kalian -->
 
-![Log token Gemini](log.png)
+![Log token Gemini](./Screenshoot/log.png)
 
 ---
 
