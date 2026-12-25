@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const productController = require('../controllers/productController');
+const { wajibRoleApi } = require('../middlewares/auth');
 
 
 router.param('id', (req, res, next, id) => {
@@ -19,8 +20,8 @@ router.get('/chatbot', productController.renderChatbot);
 router.get('/api/status', productController.getStatus);
 router.get('/api/produk', productController.getApiProducts);
 router.get('/api/produk/:id', productController.getApiProductById);
-router.post('/api/produk', productController.createApiProduct);
-router.put('/api/produk/:id', productController.updateApiProduct);
-router.delete('/api/produk/:id', productController.deleteApiProduct);
+router.post('/api/produk', wajibRoleApi('admin'), productController.createApiProduct);
+router.put('/api/produk/:id', wajibRoleApi('admin'), productController.updateApiProduct);
+router.delete('/api/produk/:id', wajibRoleApi('admin'), productController.deleteApiProduct);
 
 module.exports = router;

@@ -34,10 +34,17 @@ const muatUmkm = async (req, res, next) => {
   }
 };
 
+// Sama seperti wajibRole, tetapi untuk API: membalas JSON, bukan redirect
+const wajibRoleApi = (role) => (req, res, next) => {
+  if (!req.user) return res.status(401).json({ message: 'Silakan login terlebih dahulu' });
+  if (req.user.role !== role) return res.status(403).json({ message: 'Akses ditolak' });
+  next();
+};
+
 // Fitur produk hanya untuk UMKM yang sudah disetujui admin
 const wajibUmkmDisetujui = (req, res, next) => {
   if (req.umkm && req.umkm.status === 'disetujui') return next();
   res.redirect('/umkm/dashboard');
 };
 
-module.exports = { muatUser, wajibRole, muatUmkm, wajibUmkmDisetujui };
+module.exports = { muatUser, wajibRole, muatUmkm, wajibUmkmDisetujui, wajibRoleApi };
