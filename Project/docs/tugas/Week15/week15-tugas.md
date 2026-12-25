@@ -2,7 +2,8 @@
 
 ## 1. Identitas Project dan Deskripsi Aplikasi
 
-
+| | |
+|---|---|
 | Nama aplikasi | PasarinAja |
 | Nama | NIM |
 | Syeera Silvia Erby | 20240140222 |
