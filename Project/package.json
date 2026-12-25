@@ -9,7 +9,9 @@
     "dev": "nodemon app.js",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "loadtest": "node scripts/loadtest.js",
+    "analisis-log": "node scripts/analisis-log.js"
   },
   "keywords": [],
   "author": "",

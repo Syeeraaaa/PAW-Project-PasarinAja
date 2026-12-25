@@ -18,6 +18,7 @@ const app = express();
 
 const session = require('express-session');
 const { muatUser } = require('./middlewares/auth');
+const monitoringRoutes = require('./routes/monitoringRoutes');
 const chatRoutes = require('./routes/chat.routes');
 const sanitizeBody = require('./middlewares/sanitizeBody');
 
@@ -27,6 +28,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 // Middleware
 app.use(logger);
+app.use(monitoringRoutes); // sebelum session, supaya /health tidak bergantung pada database
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(sanitizeBody);
