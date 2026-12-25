@@ -24,10 +24,10 @@ PasarinAja adalah E-Katalog UMKM Desa Paseban Kawis. Pengunjung melihat produk d
 
 | Halaman | Tampilan |
 |---|---|
-| Dashboard publik | ![Dashboard publik](Screenshoot/dashboard-publik.png) |
-| Katalog | ![Katalog](Screenshoot/katalog.png) |
-| Dashboard UMKM | ![Dashboard UMKM](Screenshoot/dashboard-umkm.png) |
-| Dashboard admin | ![Dashboard admin](Screenshoot/dashboard-admin.png) |
+| Dashboard publik | ![Dashboard publik](./Screenshoot/dashboard-publik.png) |
+| Katalog | ![Katalog](./Screenshoot/katalog.png) |
+| Dashboard UMKM | ![Dashboard UMKM](./Screenshoot/dashboard-umkm.png) |
+| Dashboard admin | ![Dashboard admin](./Screenshoot/dashboard-admin.png) |
 
 ### Kondisi awal sebelum perubahan
 
@@ -48,7 +48,7 @@ Fitur utama (katalog, login, kelola produk, dan verifikasi admin) sudah berjalan
 
 | Bagian yang direview |  Yang disarankan asisten |
 |---|---|
-| Bagian folder tugas  | Dimasukkan ke dalam folder doc dan merapikan screenshoot hasil dokumentasi  |
+| Bagian folder tugas  | Dimasukkan ke dalam folder doc dan merapikan ./Screenshoot hasil dokumentasi  |
 
 
 ## 3. Refactoring
@@ -143,7 +143,7 @@ Fungsi `syncUmkm` juga ditambahkan di `models/productModel.js` (kodenya ada di b
 
 Delapan test sempat gagal karena masih memanggil API tulis tanpa login, sehingga menerima 401. Ini bukan kerusakan fitur. Test diperbarui agar login sebagai admin, dan ditambah test baru untuk akses tanpa login (401), akses sebagai UMKM (403), dan JSON rusak (400).
 
-![Hasil npm test](Screenshoot/npm-test-77-lulus.png)
+![Hasil npm test](./Screenshoot/npm-test-77-lulus.png)
 
 | Fitur yang diuji ulang | Hasil yang diharapkan | Hasil sebenarnya |
 |---|---|---|
@@ -155,7 +155,7 @@ Delapan test sempat gagal karena masih memanggil API tulis tanpa login, sehingga
 | `DELETE /api/produk/:id` tanpa login | 401 | 401 (diuji lewat integration test) |
 | Verifikasi produk oleh admin | Produk tampil di katalog | Produk berhasil ditampilkan dikatalog |
 
-![Akun Saya berhasil disimpan](Screenshoot/akun-saya-berhasil.png)
+![Akun Saya berhasil disimpan](./Screenshoot/akun-saya-berhasil.png)
 
 **Error yang tersisa:** tidak ada error 5xx pada log pengujian. Yang tersisa adalah 404 untuk tiga gambar, dijelaskan di bagian 7.
 
@@ -197,7 +197,7 @@ Script: `scripts/loadtest.js`, dijalankan dengan `npm run loadtest`.
 | / | 197.6 ms | 298.7 ms | 307.1 ms | 99.8 | 200 | 0 | 200: 200 |
 | /katalog | 211.2 ms | 303.7 ms | 425.7 ms | 85.9 | 200 | 0 | 200: 200 |
 
-![Hasil load testing](Screenshoot/loadtest.png)
+![Hasil load testing](./Screenshoot/loadtest.png)
 
 **Pembahasan.** Pada kedua pengujian, `/health` paling cepat karena hanya mengirim JSON singkat tanpa merender halaman dan tanpa mengakses database. Endpoint `/` lebih lambat karena server merender halaman EJS. `/katalog` paling lambat karena server juga mengambil data produk dari PostgreSQL. RPS pada pengujian kedua lebih tinggi di semua endpoint, kemungkinan karena server sudah melewati tahap pemanasan. Seluruh 1.200 request mendapat status 200, tanpa error dan timeout.
 
@@ -215,7 +215,7 @@ Log aplikasi (`logs/app.log`) mencatat 1.238 request: 1.202 dari dua kali load t
 | 5xx | 0 | Tidak ada server error. |
 | Timeout / gagal terhubung | 0 | Dari hasil load test. |
 
-![Hasil analisis log](Screenshoot/analisis-log.png)
+![Hasil analisis log](./Screenshoot/analisis-log.png)
 
 **Error berulang**
 
