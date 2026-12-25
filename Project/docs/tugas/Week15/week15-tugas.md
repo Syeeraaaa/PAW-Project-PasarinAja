@@ -57,7 +57,7 @@ Fitur utama (katalog, login, kelola produk, dan verifikasi admin) sudah berjalan
 
 **Masalah.** Fungsi `angkaValid` ditulis ulang di tiga controller, dan pengecekan data produk ditulis dua kali di `umkmController.js`. Harga desimal seperti `1.5` lolos validasi lalu ditolak PostgreSQL, sehingga pengguna menerima error 500.
 
-**Dasar perubahan.** Temuan dari pemeriksaan kode: aturan yang sama ditulis di beberapa tempat, sehingga perubahan di satu tempat mudah terlewat di tempat lain. [ISI: tambahkan rekomendasi asisten]
+**Dasar perubahan.** Temuan dari pemeriksaan kode: aturan yang sama ditulis di beberapa tempat, sehingga perubahan di satu tempat mudah terlewat di tempat lain.
 
 **Sebelum** (`controllers/umkmController.js`, ada di `tambahProduk` dan `ubahProduk`):
 
