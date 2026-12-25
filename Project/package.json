@@ -7,7 +7,7 @@
     "test": "vitest run",
     "start": "node app.js",
     "dev": "nodemon app.js",
-    "test:unit": "vitest run test/unit",
+    "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
     "coverage": "vitest run --coverage"
   },

@@ -2,11 +2,8 @@ const produkModel = require('../models/productModel');
 const config = require('../config/config');
 const { modeUntuk } = require('../config/gemini');
 const { formatRupiah } = require('../utils/formatter');
-const { teksValid } = require('../utils/validasi');
+const { teksValid, angkaValid } = require('../utils/validasi');
 const { bersihTeks } = require('../utils/sanitize');
-
-const angkaValid = (v) =>
-  v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
 
 const renderDashboard = (req, res) => {
   // yang sudah login diarahkan ke dashboard sesuai perannya

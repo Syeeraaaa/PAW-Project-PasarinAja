@@ -39,7 +39,6 @@ app.use(
 );
 app.use(muatUser);
 app.use(express.static(path.join(__dirname, 'public'))); // folder public untuk CSS, JS, gambar, dll
-app.use
 
 // Routes
 app.use('/', routes);          // Publik / buyer + API

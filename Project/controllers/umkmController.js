@@ -3,12 +3,9 @@ const umkmModel = require('../models/umkmModel');
 const produkModel = require('../models/productModel');
 const userModel = require('../models/userModel');
 const { formatRupiah } = require('../utils/formatter');
-const { teksValid, teksOpsional, waValid } = require('../utils/validasi');
+const { teksValid, teksOpsional, waValid, produkValid } = require('../utils/validasi');
 const telegram = require('../services/telegram.service');
 const { infoTelegram } = require('./telegramController');
-
-const angkaValid = (v) =>
-  v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
 
 const pathFoto = (file) => (file ? `/uploads/${file.filename}` : undefined);
 
@@ -61,10 +58,8 @@ exports.renderKelolaProduk = async (req, res, next) => {
 exports.tambahProduk = async (req, res, next) => {
   try {
     const { nama, kategori, harga, stok, deskripsi } = req.body;
-    if (!teksValid(nama, 100) || !teksValid(kategori, 50) || !teksOpsional(deskripsi, 1000)
-    || !produkModel.getCategories().includes(kategori)
-    || !angkaValid(harga) || !angkaValid(stok)) {
-    return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
+    if (!produkValid(req.body, produkModel.getCategories())) {
+      return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
     }
     const produk = await produkModel.create({
       nama, kategori, harga, stok, deskripsi,
@@ -86,10 +81,8 @@ exports.ubahProduk = async (req, res, next) => {
     const produk = await ambilProdukMilik(req.params.id, req.umkm.id);
     if (!produk) return res.status(404).send('Produk tidak ditemukan');
     const { nama, kategori, harga, stok, deskripsi } = req.body;
-    if (!teksValid(nama, 100) || !teksValid(kategori, 50) || !teksOpsional(deskripsi, 1000)
-    || !produkModel.getCategories().includes(kategori)
-    || !angkaValid(harga) || !angkaValid(stok)) {
-    return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
+    if (!produkValid(req.body, produkModel.getCategories())) {
+      return res.status(400).send('Nama, kategori, harga, dan stok wajib diisi dengan benar');
     }
     const hasil = await produkModel.update(req.params.id, {
       nama, kategori, harga, stok, deskripsi,

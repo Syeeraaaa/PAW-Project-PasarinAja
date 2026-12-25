@@ -3,6 +3,7 @@ const config = require('../config/config');
 const umkmModel = require('../models/umkmModel');
 const produkModel = require('../models/productModel');
 const { formatRupiah } = require('../utils/formatter');
+const { angkaValid } = require('../utils/validasi');
 const telegram = require('../services/telegram.service');
 const { infoTelegram } = require('./telegramController');
 
@@ -11,9 +12,6 @@ const STATUS_PRODUK = ['menunggu', 'ditampilkan', 'ditolak'];
 
 // Setelah sebuah aksi, kembali ke halaman asal (filter/pencarian tetap terjaga)
 const kembali = (req, res, cadangan) => res.redirect(req.get('Referer') || cadangan);
-
-const angkaValid = (v) =>
-  v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v)) && Number(v) >= 0;
 
 // ---------- DASHBOARD ----------
 exports.renderDashboard = async (req, res, next) => {
