@@ -10,7 +10,8 @@
 - **Admin:** dashboard statistik, verifikasi UMKM dan produk, serta pengelolaan data.
 - **Chatbot AI (Gemini):** asisten untuk pengunjung (rekomendasi produk) dan untuk pelaku UMKM (bantuan deskripsi produk dan promosi).
 - **Telegram Bot:** notifikasi otomatis ke admin, verifikasi lewat tombol Setujui/Tolak, dan pengelolaan stok oleh UMKM.
-- **Pengujian:** unit test dan integration test dengan Vitest dan Supertest.
+- **Monitoring:** `X-Request-Id`, log request JSON, serta endpoint `/health`, `/ready`, dan `/api/metrics`.
+- **Pengujian:** unit test dan integration test dengan Vitest dan Supertest, serta script load testing.
 
 ## Teknologi
 
@@ -36,8 +37,9 @@ PAW-Project-PasarinAja/
     ├── middlewares/        # auth, upload, sanitasi, validasi chat, error handler
     ├── models/             # model Sequelize (users, umkm, produk)
     ├── routes/             # definisi URL
+    ├── scripts/            # load testing dan rekap log
     ├── services/           # layanan Gemini dan Telegram
-    ├── utils/              # fungsi bantu dan seed.js
+    ├── utils/              # fungsi bantu, validasi, metrik, dan seed.js
     ├── views/              # halaman EJS
     ├── tests/              # unit dan integration test
     └── docs/
@@ -191,6 +193,23 @@ Buka di browser: **http://localhost:3000**
 
 ---
 
+## Endpoint API dan Monitoring
+
+| Method | Endpoint | Akses | Keterangan |
+|---|---|---|---|
+| GET | `/health` | Publik | Memeriksa proses server masih berjalan. |
+| GET | `/ready` | Publik | Memeriksa koneksi database. Membalas `503` jika database terputus. |
+| GET | `/api/metrics` | Publik | Total request, status, error 5xx, p50/p95/p99, dan memori. Kembali ke nol saat server dijalankan ulang. |
+| GET | `/api/status` | Publik | Status server sederhana. |
+| GET | `/api/produk`, `/api/produk/:id` | Publik | Hanya produk yang sudah diverifikasi admin. |
+| POST | `/api/produk` | Admin | Menambah produk. |
+| PUT, DELETE | `/api/produk/:id` | Admin | Mengubah atau menghapus produk. |
+| POST | `/api/chat` | Publik | Mengirim pesan ke chatbot. |
+
+Setiap response membawa header `X-Request-Id`. Log request ditulis ke terminal dan `Project/logs/app.log` tanpa query string, body, atau password.
+
+---
+
 ## Menjalankan Pengujian
 
 Pengujian tidak membutuhkan PostgreSQL, Gemini, atau Telegram karena model dan layanan luar di-mock.
@@ -202,8 +221,24 @@ npm test
 # integration test saja
 npm run test:integration
 
+# unit test saja
+npm run test:unit
+
 # laporan coverage (hasil HTML di folder coverage/)
 npm run coverage
+```
+
+Load testing membutuhkan server dan database yang sedang berjalan. Jalankan dari terminal kedua:
+
+```bash
+# bawaan: 200 request per endpoint, 20 bersamaan, ke /health, /, dan /katalog
+npm run loadtest
+
+# mengatur jumlah request dan concurrency
+npm run loadtest -- --requests 500 --concurrency 50
+
+# rekap status dan error dari logs/app.log
+npm run analisis-log
 ```
 
 ---
