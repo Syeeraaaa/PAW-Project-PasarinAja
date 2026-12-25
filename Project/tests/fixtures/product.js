@@ -5,6 +5,7 @@ export const produkContoh = {
   harga: 15000,
   stok: 20,
   deskripsi: 'Renyah dan gurih',
+  status: 'ditampilkan',
 };
 
 export const produkBaru = { nama: 'Tas Anyaman', kategori: 'Kerajinan', harga: 50000, stok: 5 };

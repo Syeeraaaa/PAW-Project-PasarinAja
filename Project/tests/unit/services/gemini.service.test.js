@@ -6,6 +6,7 @@ const generateContent = vi.fn();
 let service;
 let gemini;
 let produkModel;
+let umkmModel;
 
 beforeAll(() => {
   // ganti library Gemini dengan versi palsu (tidak ada panggilan internet)
@@ -22,12 +23,14 @@ beforeAll(() => {
   service = require(svc);
   gemini = require('../../../config/gemini');
   produkModel = require('../../../models/productModel');
+  umkmModel = require('../../../models/umkmModel');
 });
 
 const siapkanDB = () => {
   vi.spyOn(produkModel, 'searchPublic').mockResolvedValue([
     { nama: 'Keripik Singkong', kategori: 'Makanan & Minuman', harga: 15000, stok: 20, umkm: 'UMKM Test', deskripsi: 'Renyah' },
   ]);
+  vi.spyOn(umkmModel, 'list').mockResolvedValue([]);
   vi.spyOn(produkModel, 'getCategories').mockReturnValue(['Makanan & Minuman', 'Kerajinan']);
 };
 

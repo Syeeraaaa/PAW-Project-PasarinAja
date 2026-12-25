@@ -53,7 +53,7 @@ const getStatus = (req, res) => {
 const getApiProducts = async (req, res, next) => {
   try {
     const q = bersihTeks(req.query.q, { maks: 100 });
-    const produk = q ? await produkModel.search(q) : await produkModel.getAll();
+    const produk = await produkModel.searchPublic(q); // hanya yang sudah diverifikasi admin
     res.status(200).json(produk);
   } catch (error) {
     next(error);
@@ -64,7 +64,9 @@ const getApiProducts = async (req, res, next) => {
 const getApiProductById = async (req, res, next) => {
   try {
     const produk = await produkModel.getById(req.params.id);
-    if (!produk) return res.status(404).json({ message: 'Produk tidak ditemukan' });
+    if (!produk || produk.status !== 'ditampilkan') {
+      return res.status(404).json({ message: 'Produk tidak ditemukan' });
+    }
     res.status(200).json(produk);
   } catch (error) {
     next(error);

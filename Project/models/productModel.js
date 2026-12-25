@@ -177,6 +177,22 @@ async function searchPublic(keyword) {
 async function removeByUmkm(umkmId) {
   await Product.destroy({ where: { umkm_id: umkmId } });
 }
+
+/**
+ * Menyamakan nama UMKM dan nomor WhatsApp pada semua produk milik satu UMKM.
+ * Dipanggil setelah pemilik mengubah data di halaman Akun Saya.
+ * @param {number} umkmId - ID UMKM pemilik produk.
+ * @param {{umkm: string, no_whatsapp: string}} data - Data terbaru dari akun.
+ * @returns {Promise<number>} Jumlah produk yang diperbarui.
+ */
+async function syncUmkm(umkmId, { umkm, no_whatsapp }) {
+  const [diubah] = await Product.update(
+    ambilKolom({ umkm, no_whatsapp }),
+    { where: { umkm_id: umkmId } }
+  );
+  return diubah;
+}
+
 // Kurangi stok. Hanya berhasil bila produk milik umkmId dan stok cukup. Mengembalikan produk, atau null
 async function kurangiStok(id, umkmId, jumlah) {
   const n = Number(jumlah);
@@ -210,6 +226,7 @@ module.exports = {
   getByUmkm,
   searchPublic,
   removeByUmkm,
+  syncUmkm,
   kurangiStok,
   setStok,
 };
